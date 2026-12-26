@@ -1,0 +1,1545 @@
+{
+  "version": 2,
+  "updated": "2026-12-27",
+  "developers": [
+    {
+      "developer": "МАХ",
+      "rustore_id": "xashx42f",
+      "category": "max",
+      "apps": [
+        {
+          "package": "ru.oneme.app",
+          "name": "МАКС: общение, звонки, сервисы"
+        }
+      ]
+    },
+    {
+      "developer": "VK",
+      "rustore_id": "df91b73f",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.mail.mailapp",
+          "name": "Mail: Почта, Облако, Календарь"
+        },
+        {
+          "package": "ru.ok.dating",
+          "name": "OK Знакомства"
+        },
+        {
+          "package": "com.vk.calls",
+          "name": "VK Calls"
+        },
+        {
+          "package": "ru.vk.hrtek",
+          "name": "VK HR Tek: кадровые процессы онлайн"
+        },
+        {
+          "package": "com.my.mygamesapp",
+          "name": "VK Play"
+        },
+        {
+          "package": "games.my.cloud",
+          "name": "VK Play Облачный гейминг"
+        },
+        {
+          "package": "games.my.cloud.tv",
+          "name": "VK Play ТВ"
+        },
+        {
+          "package": "ru.mail.biz.avocado",
+          "name": "VK WorkSpace для бизнеса"
+        },
+        {
+          "package": "live.vkplay.app",
+          "name": "VK Видео Live: стримы, общение"
+        },
+        {
+          "package": "com.vk.tv",
+          "name": "VK Видео для Android TV"
+        },
+        {
+          "package": "com.vk.vkvideo",
+          "name": "VK Видео: кино, сериалы, ТВ, мультфильмы и клипы"
+        },
+        {
+          "package": "com.vk.love",
+          "name": "VK Знакомства"
+        },
+        {
+          "package": "com.vk.clips",
+          "name": "VK Клипы: короткие видео"
+        },
+        {
+          "package": "com.vk.im",
+          "name": "VK Мессенджер: общение и звонки, контакты и чаты"
+        },
+        {
+          "package": "com.uma.musicvk",
+          "name": "VK Музыка: аудиокниги, песни, подкасты"
+        },
+        {
+          "package": "com.vk.mail",
+          "name": "VK Почта"
+        },
+        {
+          "package": "com.vkontakte.android",
+          "name": "ВКонтакте: чаты, видео, музыка"
+        },
+        {
+          "package": "ru.mail.horo.android",
+          "name": "Гороскопы"
+        },
+        {
+          "package": "ru.zen.android",
+          "name": "Дзен"
+        },
+        {
+          "package": "ru.mail.intranet",
+          "name": "Интранет"
+        },
+        {
+          "package": "com.BOGG.ART.VKT",
+          "name": "Магия Знаний: История России"
+        },
+        {
+          "package": "ru.mail.search.electroscope",
+          "name": "Маруся — голосовой помощник"
+        },
+        {
+          "package": "ru.mail.my",
+          "name": "Мой Мир"
+        },
+        {
+          "package": "ru.mail.cloud",
+          "name": "Облако Mail: Хранилище фото"
+        },
+        {
+          "package": "ru.ok.android",
+          "name": "Одноклассники: социальная сеть"
+        },
+        {
+          "package": "com.allgoritm.youla",
+          "name": "Юла — сервис объявлений"
+        }
+      ]
+    },
+    {
+      "developer": "Яндекс",
+      "rustore_id": "c184ae7c",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.dikidi.beauty.business",
+          "name": "DIKIDI Business"
+        },
+        {
+          "package": "ru.dikidi",
+          "name": "DIKIDI Online"
+        },
+        {
+          "package": "ru.domyland.worker",
+          "name": "Domyland Pro"
+        },
+        {
+          "package": "ru.yandex.uber",
+          "name": "Fasten RU"
+        },
+        {
+          "package": "ru.mercaux.app",
+          "name": "Modern Retail"
+        },
+        {
+          "package": "home.tuvio.com",
+          "name": "Tuvio"
+        },
+        {
+          "package": "ru.yandex.cloud",
+          "name": "Yandex Cloud"
+        },
+        {
+          "package": "com.yandex.aliceapp",
+          "name": "Алиса AI: Нейросеть Яндекса"
+        },
+        {
+          "package": "ru.yandex.vezet",
+          "name": "Везёт — заказ такси"
+        },
+        {
+          "package": "com.deliveryclub",
+          "name": "Деливери: еда и продукты"
+        },
+        {
+          "package": "com.yandex.iot",
+          "name": "Дом с Алисой"
+        },
+        {
+          "package": "jamhome.ru.lktsj",
+          "name": "Домиленд+"
+        },
+        {
+          "package": "ru.kinopoisk.tv",
+          "name": "Кинопоиск"
+        },
+        {
+          "package": "ru.kinopoisk",
+          "name": "Кинопоиск: кино и сериалы"
+        },
+        {
+          "package": "ru.yandex.market.tpl.courierpro2",
+          "name": "Маркет Курьер"
+        },
+        {
+          "package": "ru.yandex.market.pickuppointpro",
+          "name": "Маркет ПВЗ"
+        },
+        {
+          "package": "ru.yandex.drawie",
+          "name": "Рисовайка для детей"
+        },
+        {
+          "package": "ru.yandex.rovertoy.app",
+          "name": "Робот-доставщик"
+        },
+        {
+          "package": "home.pragma.com",
+          "name": "Свет Яндекс Фабрики"
+        },
+        {
+          "package": "com.edadeal.android",
+          "name": "Свои Плюсы Едадил — кешбэк, акции, купоны, скидки"
+        },
+        {
+          "package": "com.zebrainy.skazbuka",
+          "name": "Сказбука для детей"
+        },
+        {
+          "package": "ru.yandex.smartreserve",
+          "name": "СмартРезерв"
+        },
+        {
+          "package": "ru.yandex.smartreserve.aon",
+          "name": "СмартРезерв АОН"
+        },
+        {
+          "package": "ru.yandex.readie",
+          "name": "Читайник — чтение для детей"
+        },
+        {
+          "package": "com.yandex.shedevrus",
+          "name": "Шедеврум"
+        },
+        {
+          "package": "com.yandex.aira",
+          "name": "Эйрин: помощник в поиске работы"
+        },
+        {
+          "package": "ru.yandex_team.calendar_app",
+          "name": "Я Team"
+        },
+        {
+          "package": "ru.yandex.travel.extranet",
+          "name": "Я.Путешествия: Экстранет"
+        },
+        {
+          "package": "com.yandex.mobile.tours3d",
+          "name": "Яндекс 3D-Туры: показ онлайн"
+        },
+        {
+          "package": "ru.yandex.taxi",
+          "name": "Яндекс Go: Такси, Еда, Маркет, Самокаты, Доставка"
+        },
+        {
+          "package": "ru.yandex.key",
+          "name": "Яндекс ID – аутентификатор 2FA"
+        },
+        {
+          "package": "ru.yandex.mobile.avia",
+          "name": "Яндекс Авиабилеты"
+        },
+        {
+          "package": "ru.vseapteki",
+          "name": "Яндекс Аптеки: заказ лекарств"
+        },
+        {
+          "package": "ru.yandex.mobile.arenda",
+          "name": "Яндекс Аренда"
+        },
+        {
+          "package": "ru.yandex.mobile.afisha",
+          "name": "Яндекс Афиша — билеты"
+        },
+        {
+          "package": "com.yandex.browser.corp",
+          "name": "Яндекс Браузер для организаций"
+        },
+        {
+          "package": "com.yandex.browser.tv",
+          "name": "Яндекс Браузер для ТВ"
+        },
+        {
+          "package": "com.yandex.browser.lite",
+          "name": "Яндекс Браузер Лайт"
+        },
+        {
+          "package": "com.yandex.browser",
+          "name": "Яндекс Браузер с Алисой AI"
+        },
+        {
+          "package": "com.yandex.corp.tracking.app",
+          "name": "Яндекс Вектор"
+        },
+        {
+          "package": "ru.yandex.direct",
+          "name": "Яндекс Директ"
+        },
+        {
+          "package": "ru.yandex.disk",
+          "name": "Яндекс Диск — облако для фото"
+        },
+        {
+          "package": "com.yandex.mobile.drive",
+          "name": "Яндекс Драйв — каршеринг"
+        },
+        {
+          "package": "ru.foodfox.vendor",
+          "name": "Яндекс Еда Вендор"
+        },
+        {
+          "package": "ru.foodfox.client",
+          "name": "Яндекс Еда: доставка еды"
+        },
+        {
+          "package": "com.yandex.tasks.androidapp",
+          "name": "Яндекс Задания"
+        },
+        {
+          "package": "ru.yandex.mobile.gasstations",
+          "name": "Яндекс Заправки – АЗС на карте"
+        },
+        {
+          "package": "ru.yandex.games",
+          "name": "Яндекс Игры"
+        },
+        {
+          "package": "ru.yandex.games.tv",
+          "name": "Яндекс Игры | Yandex Games: One Stop Gateway"
+        },
+        {
+          "package": "com.yandex.internetometer",
+          "name": "Яндекс Интернетометр"
+        },
+        {
+          "package": "com.yandex.calendar.app",
+          "name": "Яндекс Календарь"
+        },
+        {
+          "package": "ru.yandex.yandexmaps",
+          "name": "Яндекс Карты и Навигатор"
+        },
+        {
+          "package": "ru.yandex.androidkeyboard",
+          "name": "Яндекс Клавиатура"
+        },
+        {
+          "package": "ru.plus.bookmate",
+          "name": "Яндекс Книги"
+        },
+        {
+          "package": "com.yandex.lavka",
+          "name": "Яндекс Лавка: заказ продуктов"
+        },
+        {
+          "package": "ru.yandex.market.partner",
+          "name": "Яндекс Маркет для продавцов"
+        },
+        {
+          "package": "ru.beru.android",
+          "name": "Яндекс Маркет: онлайн-магазин"
+        },
+        {
+          "package": "com.routeq.app",
+          "name": "Яндекс Маршрутизация"
+        },
+        {
+          "package": "ru.yandex.medtech",
+          "name": "Яндекс Мед — ИИ для врача"
+        },
+        {
+          "package": "ru.yandex.metro",
+          "name": "Яндекс Метро"
+        },
+        {
+          "package": "ru.yandex.music",
+          "name": "Яндекс Музыка, книги, подкасты"
+        },
+        {
+          "package": "ru.yandex.yandexnavi",
+          "name": "Яндекс Навигатор"
+        },
+        {
+          "package": "com.yandex.mobile.realty",
+          "name": "Яндекс Недвижимость и Аренда"
+        },
+        {
+          "package": "ru.yandex.translate",
+          "name": "Яндекс Переводчик"
+        },
+        {
+          "package": "ru.superapp.plus",
+          "name": "Яндекс Плюс"
+        },
+        {
+          "package": "ru.yandex.weatherplugin",
+          "name": "Яндекс Погода — Карта осадков"
+        },
+        {
+          "package": "ru.yandex.mail",
+          "name": "Яндекс Почта: умная электронная почта, облако"
+        },
+        {
+          "package": "ru.yandex.practicum.flutter_practicum",
+          "name": "Яндекс Практикум: онлайн курсы"
+        },
+        {
+          "package": "ru.yandex.taximeter",
+          "name": "Яндекс Про: водители и курьеры"
+        },
+        {
+          "package": "ru.yandex.yablogger",
+          "name": "Яндекс ПроБлогер"
+        },
+        {
+          "package": "ru.yandex.travel",
+          "name": "Яндекс Путешествия: Отели"
+        },
+        {
+          "package": "com.yandex.bank",
+          "name": "Яндекс Пэй: QR, NFC и Сплит"
+        },
+        {
+          "package": "ru.yandex.mobile.fmradio",
+          "name": "Яндекс Радио — все станции"
+        },
+        {
+          "package": "ru.yandex.subtitles",
+          "name": "Яндекс Разговор: помощь глухим"
+        },
+        {
+          "package": "com.yandex.rhythm",
+          "name": "Яндекс Ритм: Идеи для покупок"
+        },
+        {
+          "package": "ru.yandex.simapp",
+          "name": "Яндекс Сим"
+        },
+        {
+          "package": "ru.yandex.transport.city",
+          "name": "Яндекс СИТИ"
+        },
+        {
+          "package": "com.yandex.bluecollars",
+          "name": "Яндекс Смена"
+        },
+        {
+          "package": "ru.yandex.searchplugin",
+          "name": "Яндекс Старт"
+        },
+        {
+          "package": "ru.yandex.telemost",
+          "name": "Яндекс Телемост — чаты и видео"
+        },
+        {
+          "package": "ru.yandex.cloud.tracker",
+          "name": "Яндекс Трекер"
+        },
+        {
+          "package": "ru.yandex.flowers",
+          "name": "Яндекс Цветы: доставка букетов"
+        },
+        {
+          "package": "com.chaevieprosto.app",
+          "name": "Яндекс Чаевые: на карту по QR"
+        },
+        {
+          "package": "ru.yandex.rasp",
+          "name": "Яндекс Электрички и ЖД билеты"
+        },
+        {
+          "package": "com.yandex.searchapp",
+          "name": "Яндекс — с Алисой AI"
+        }
+      ]
+    },
+    {
+      "developer": "Авито",
+      "rustore_id": "589be38f",
+      "category": "red",
+      "apps": [
+        {
+          "package": "com.avito.android",
+          "name": "Авито – путешествия, работа, услуги, авто"
+        }
+      ]
+    },
+    {
+      "developer": "Ozon",
+      "rustore_id": "d91661ae",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.ozon.chatzone",
+          "name": "Chatzone"
+        },
+        {
+          "package": "ru.ozon.fintech.apvz",
+          "name": "Ozon Check: Агенты Банка"
+        },
+        {
+          "package": "ru.ozon.fresh",
+          "name": "Ozon fresh"
+        },
+        {
+          "package": "ru.ozon.hire",
+          "name": "Ozon Job"
+        },
+        {
+          "package": "ru.ozon.profit",
+          "name": "Ozon Profit"
+        },
+        {
+          "package": "ru.ozon.seller_app",
+          "name": "Ozon Seller"
+        },
+        {
+          "package": "travel.ozon.mobile",
+          "name": "Ozon Travel: отели, ЖД и авиа"
+        },
+        {
+          "package": "ru.ozon.fintech.sme",
+          "name": "Ozon Банк для бизнеса"
+        },
+        {
+          "package": "ru.ozon.fintech.finance",
+          "name": "Ozon Банк: выгодные покупки"
+        },
+        {
+          "package": "ru.ozon.flex",
+          "name": "Ozon Курьер Экспресс"
+        },
+        {
+          "package": "ru.ozon.select",
+          "name": "Ozon Селект: брендовые товары"
+        },
+        {
+          "package": "ru.ozon.app.android",
+          "name": "OZON: товары, одежда, билеты"
+        },
+        {
+          "package": "ru.ozon.magistral",
+          "name": "Вози Ozon"
+        },
+        {
+          "package": "ru.ozon.ozon_pvz",
+          "name": "Пункт Ozon"
+        },
+        {
+          "package": "ru.ozon.travel.extranet",
+          "name": "Экстранет Ozon Travel"
+        }
+      ]
+    },
+    {
+      "developer": "Wildberries",
+      "rustore_id": "7a17e879",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.wb.wband",
+          "name": "BandChat"
+        },
+        {
+          "package": "ru.wildberries.team2",
+          "name": "myteam"
+        },
+        {
+          "package": "com.yllstrom.tingli.student",
+          "name": "Tingli – учим китайский язык"
+        },
+        {
+          "package": "ru.wb.workspace",
+          "name": "WB Chat: мессенджер для всех"
+        },
+        {
+          "package": "ru.wb.externaldriver",
+          "name": "WB Drive"
+        },
+        {
+          "package": "ru.wb.go",
+          "name": "Wb Go"
+        },
+        {
+          "package": "ru.wildberries.team",
+          "name": "WB Job"
+        },
+        {
+          "package": "com.wildberries.wbkey",
+          "name": "WB Key"
+        },
+        {
+          "package": "wb.partners",
+          "name": "WB Partners"
+        },
+        {
+          "package": "com.wbextdelivery",
+          "name": "WB Point"
+        },
+        {
+          "package": "com.wbstream_app",
+          "name": "WB Stream"
+        },
+        {
+          "package": "wildberries.business",
+          "name": "WB Банк Бизнес"
+        },
+        {
+          "package": "ru.wildberries.books",
+          "name": "WB Книги"
+        },
+        {
+          "package": "ru.wb.courier",
+          "name": "WB Курьер"
+        },
+        {
+          "package": "com.wildberries.consultations",
+          "name": "WB на Связи"
+        },
+        {
+          "package": "com.wbpoint.android.prod.release",
+          "name": "WB ПВЗ"
+        },
+        {
+          "package": "ru.wb.guru",
+          "name": "Wibes: короткие видео и клипы"
+        },
+        {
+          "package": "com.wildberries.ru",
+          "name": "WILDBERRIES"
+        },
+        {
+          "package": "com.yllstrom.mp.app",
+          "name": "Мост поколений"
+        }
+      ]
+    },
+    {
+      "developer": "Билайн",
+      "rustore_id": "0e6451b5",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.beeline.mwpsapp",
+          "name": "Beekeeper"
+        },
+        {
+          "package": "ru.beeline.beetrack",
+          "name": "Beetrack"
+        },
+        {
+          "package": "ru.beeline.beetrack.tracker",
+          "name": "Beetrack Tracker"
+        },
+        {
+          "package": "ru.beeline.messengerx",
+          "name": "Buzz"
+        },
+        {
+          "package": "ru.beeline.services",
+          "name": "билайн"
+        },
+        {
+          "package": "ru.beeline.beebookreader",
+          "name": "билайн книги и аудиокниги"
+        },
+        {
+          "package": "ru.beeline.pro",
+          "name": "билайн про"
+        },
+        {
+          "package": "ru.beeline.tracker.transport",
+          "name": "Билайн Транспорт"
+        },
+        {
+          "package": "ru.beeline.dol",
+          "name": "Дилер Онлайн"
+        },
+        {
+          "package": "ru.beeline.tracker.monitoring",
+          "name": "Единый мониторинг"
+        },
+        {
+          "package": "intech.global.com.beeline",
+          "name": "Замени гудок: Привет от билайн"
+        },
+        {
+          "package": "ru.beeline.cloud",
+          "name": "Облако билайн - загрузка фото"
+        },
+        {
+          "package": "com.spbtv.rosing",
+          "name": "попкорн.билайн"
+        },
+        {
+          "package": "com.spbtv.rosing.atv",
+          "name": "попкорн.билайн"
+        }
+      ]
+    },
+    {
+      "developer": "МТС",
+      "rustore_id": "94c9fae3",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.qiq.mobile",
+          "name": "QIQ: Связь и ИИ"
+        },
+        {
+          "package": "ru.mts.vdome.resident",
+          "name": "VDome"
+        },
+        {
+          "package": "ru.mts.cctv",
+          "name": "Видеонаблюдение МТС Бизнес"
+        },
+        {
+          "package": "ru.mts.mtstv",
+          "name": "КИОН"
+        },
+        {
+          "package": "ru.mts.music.android",
+          "name": "КИОН Музыка: песни, подкасты"
+        },
+        {
+          "package": "ru.mts.books.droid",
+          "name": "КИОН Строки: книги и аудио"
+        },
+        {
+          "package": "ru.mtt.business",
+          "name": "Лайт МТС Exolve"
+        },
+        {
+          "package": "ru.mts.mymts",
+          "name": "Мой МТС"
+        },
+        {
+          "package": "ru.mts.live.app",
+          "name": "МТС Live: афиша и концерты"
+        },
+        {
+          "package": "ru.mts.mvats",
+          "name": "МТС Optimus: запись звонков"
+        },
+        {
+          "package": "ru.mts.mtscode",
+          "name": "МТС Код"
+        },
+        {
+          "package": "ru.webinar.mobile",
+          "name": "МТС Линк"
+        },
+        {
+          "package": "ru.webinar.old.mobile.rustore",
+          "name": "МТС Линк Встречи (старая версия)"
+        },
+        {
+          "package": "ru.mts.urmd",
+          "name": "МТС Партнер"
+        },
+        {
+          "package": "ru.mts.android.apps.tracker",
+          "name": "МТС Трекер"
+        },
+        {
+          "package": "ru.mts.smarthome",
+          "name": "МТС Умный дом"
+        },
+        {
+          "package": "com.goodok.mts",
+          "name": "МТС — замени гудок на мелодию"
+        }
+      ]
+    },
+    {
+      "developer": "МегаФон",
+      "rustore_id": "25bd713d",
+      "category": "red",
+      "apps": [
+        {
+          "package": "com.megafon.mcca.android.store",
+          "name": "MCCA"
+        },
+        {
+          "package": "ru.netbynet.app.personal_cabinet",
+          "name": "Wifire Личный кабинет"
+        },
+        {
+          "package": "ru.megafon.mlk",
+          "name": "МегаФон"
+        },
+        {
+          "package": "ru.megafon.vn.client",
+          "name": "МегаФон Видеонаблюдение"
+        },
+        {
+          "package": "com.equeo.megafondraiv",
+          "name": "МегаФон Драйв"
+        },
+        {
+          "package": "megafon.transport.mobile",
+          "name": "МегаФон Контроль Автопарка"
+        },
+        {
+          "package": "com.megafon.kk",
+          "name": "МегаФон Контроль Кадров"
+        },
+        {
+          "package": "com.mcptt",
+          "name": "МегаФон Транкинг"
+        },
+        {
+          "package": "ru.systtech.megafon.mobile",
+          "name": "МТ"
+        },
+        {
+          "package": "com.megafon.maps",
+          "name": "Радар"
+        },
+        {
+          "package": "com.megafon.rk",
+          "name": "Родительский контроль"
+        }
+      ]
+    },
+    {
+      "developer": "t2 (Tele2)",
+      "rustore_id": "3022b99c",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.tele2.appseller",
+          "name": "AppSeller t2"
+        },
+        {
+          "package": "ru.tele2.cyberhero.pro",
+          "name": "CYBERHERO - киберспорт"
+        },
+        {
+          "package": "ru.tele2.sms.blocker",
+          "name": "SMS-фильтр"
+        },
+        {
+          "package": "ru.t2.umnico",
+          "name": "T2 Umnico"
+        },
+        {
+          "package": "tele2.vats",
+          "name": "t2 КАТС"
+        },
+        {
+          "package": "ru.tele2.mytele2",
+          "name": "t2. Новый уровень"
+        },
+        {
+          "package": "ru.t2.wfmapp.prod",
+          "name": "WFM: Штатное расписание"
+        },
+        {
+          "package": "ru.tele2.nasvyzi",
+          "name": "На связи"
+        },
+        {
+          "package": "ru.tele2.app.wtt",
+          "name": "Т2 ИМПУЛЬС"
+        }
+      ]
+    },
+    {
+      "developer": "Yota",
+      "rustore_id": "30001e4c",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.yota.android",
+          "name": "Yota: мобильная связь"
+        }
+      ]
+    },
+    {
+      "developer": "Ростелеком",
+      "rustore_id": "9ef76af6",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.rt.life",
+          "name": "RT Life"
+        },
+        {
+          "package": "com.example.qms",
+          "name": "SPEEDTEST"
+        },
+        {
+          "package": "ru.rt.ritm",
+          "name": "SUIT Mobile"
+        },
+        {
+          "package": "org.rtk.cleaning",
+          "name": "«Ростелеком. СКИТ.СП»"
+        },
+        {
+          "package": "ru.rt.smarthome",
+          "name": "Видеонаблюдение и Умный дом Ростелеком"
+        },
+        {
+          "package": "ru.rt.videocomfort",
+          "name": "Видеонаблюдение Ростелеком"
+        },
+        {
+          "package": "ru.rt.wfm",
+          "name": "Дело.Трек"
+        },
+        {
+          "package": "ru.rt.mb_installer",
+          "name": "Единый Цифровой Монтажник"
+        },
+        {
+          "package": "ru.rtdc.kakdela",
+          "name": "Как дела?"
+        },
+        {
+          "package": "ru.rt.masterkey",
+          "name": "Мастер Ключ"
+        },
+        {
+          "package": "com.dartit.mobileagent",
+          "name": "Мобильный агент"
+        },
+        {
+          "package": "com.dartit.RTcabinet",
+          "name": "Мой Ростелеком"
+        },
+        {
+          "package": "ru.rtkit.neuro",
+          "name": "Нейрошлюз"
+        },
+        {
+          "package": "ru.rostelecom.ideas",
+          "name": "Портал идей"
+        },
+        {
+          "package": "ru.rt.mobileoffice",
+          "name": "Ростелеком бизнес"
+        },
+        {
+          "package": "ru.rostelecom.vatsmobilelk",
+          "name": "Ростелеком ВАТС"
+        },
+        {
+          "package": "ru.rt.key",
+          "name": "Ростелеком Ключ"
+        },
+        {
+          "package": "ru.onlime.my.app",
+          "name": "Ростелеком Москва"
+        },
+        {
+          "package": "com.rostelecom.printservice",
+          "name": "Сервис печати"
+        },
+        {
+          "package": "ru.rt.video.app.mobile.b2b",
+          "name": "ТВ для юрлиц"
+        },
+        {
+          "package": "com.speedtest_app",
+          "name": "Тест скорости"
+        },
+        {
+          "package": "com.birzha_rt",
+          "name": "Цифровой монтажник (Центр)"
+        }
+      ]
+    },
+    {
+      "developer": "Сбербанк",
+      "rustore_id": "a65961e0",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "com.navplatform.navigator.public",
+          "name": "Navigator BI"
+        },
+        {
+          "package": "com.sdkit.search.app",
+          "name": "ГигаЧат"
+        },
+        {
+          "package": "ru.sberbank.sbersign",
+          "name": "Моя Подпись ПРО"
+        },
+        {
+          "package": "ru.sberbank.sberkids",
+          "name": "СберKids"
+        },
+        {
+          "package": "ru.sberbankmobile",
+          "name": "СберБанк Онлайн"
+        },
+        {
+          "package": "ru.sberbank_sbbol",
+          "name": "СберБизнес"
+        },
+        {
+          "package": "ru.sberbank.investor",
+          "name": "СберИнвестиции"
+        },
+        {
+          "package": "ru.sberbank.onlineencashment",
+          "name": "СберИнкассация"
+        },
+        {
+          "package": "com.sberbank.sberpravo",
+          "name": "СберПраво"
+        },
+        {
+          "package": "ru.sber.csradar",
+          "name": "Транспорт"
+        }
+      ]
+    },
+    {
+      "developer": "Т-Банк",
+      "rustore_id": "fc3ecc0d",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.tinkoff.posterminal",
+          "name": "Pay to phone"
+        },
+        {
+          "package": "ru.tinkoff.bnpl",
+          "name": "Долями: оплата частями онлайн"
+        },
+        {
+          "package": "com.journal_tj",
+          "name": "Журнал: медиа"
+        },
+        {
+          "package": "ru.tbank.myt",
+          "name": "Майти"
+        },
+        {
+          "package": "ru.tinkoff.lifestyle.fuel.sme",
+          "name": "Солярка"
+        },
+        {
+          "package": "ru.tinkoff.sme",
+          "name": "Т-Банк Бизнес"
+        },
+        {
+          "package": "ru.tinkoff.investing",
+          "name": "Т-Банк Инвестиции"
+        },
+        {
+          "package": "ru.tinkoff.mvno",
+          "name": "Т-Банк Мобайл: сотовая связь и esim"
+        },
+        {
+          "package": "com.idamob.tinkoff.android",
+          "name": "Т-Банк: карты, вклады, кредиты"
+        },
+        {
+          "package": "ru.tayaai.app",
+          "name": "Тая ИИ"
+        },
+        {
+          "package": "com.uchebnik_tj",
+          "name": "Учебник: курсы про деньги"
+        }
+      ]
+    },
+    {
+      "developer": "Альфа-Банк",
+      "rustore_id": "a1243e95",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.lifepay.pos.alfapos",
+          "name": "AlfaCASH"
+        },
+        {
+          "package": "ru.m4bank.softpos.alfaru",
+          "name": "AlfaPOS"
+        },
+        {
+          "package": "ru.alfabank.mobile.android",
+          "name": "Альфа-Банк"
+        },
+        {
+          "package": "ru.alfabank.oavdo.amc",
+          "name": "Альфа-Бизнес"
+        },
+        {
+          "package": "ru.alfadirect.app",
+          "name": "Альфа-Инвестиции"
+        }
+      ]
+    },
+    {
+      "developer": "ВТБ",
+      "rustore_id": "80e24324",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "az.vtb.android",
+          "name": "VTB Business Azerbaijan"
+        },
+        {
+          "package": "ru.vtb.smb",
+          "name": "Бизнес Платформа ВТБ"
+        },
+        {
+          "package": "ru.m4bank.softpos.vtbpos",
+          "name": "ВТБ SoftPos"
+        },
+        {
+          "package": "ru.vtb.corporate.android.main_application",
+          "name": "ВТБ Бизнес-онлайн CIB"
+        },
+        {
+          "package": "ru.lifepay.pos.vtb",
+          "name": "ВТБ Касса"
+        },
+        {
+          "package": "ru.vtb.invest",
+          "name": "ВТБ Мои Инвестиции"
+        },
+        {
+          "package": "ru.vtb24.mobilebanking.android",
+          "name": "ВТБ Онлайн"
+        },
+        {
+          "package": "com.horosho.tips",
+          "name": "ВТБ.Чаевые+"
+        }
+      ]
+    },
+    {
+      "developer": "Райффайзен Банк",
+      "rustore_id": "6272dadf",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.raiffeisen.android.rbo",
+          "name": "Райффайзен Бизнес"
+        },
+        {
+          "package": "ru.raiffeisen.insider.rustore",
+          "name": "Райффайзен Инсайдер"
+        },
+        {
+          "package": "ru.m4bank.softpos.raiffeisen",
+          "name": "Райффайзен Мобильный Эквайринг"
+        },
+        {
+          "package": "ru.raiffeisennews",
+          "name": "Райффайзен Онлайн Банк Россия"
+        }
+      ]
+    },
+    {
+      "developer": "Ак Барс Банк",
+      "rustore_id": "558a9e1e",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.akbarsbank.abbdoc",
+          "name": "AbbDoc"
+        },
+        {
+          "package": "ru.akbarsbank.barsik23",
+          "name": "Barsik2023"
+        },
+        {
+          "package": "ru.akbarslife.akbars",
+          "name": "Ак Барс Лайф 2.0"
+        },
+        {
+          "package": "ru.akbars.mobile",
+          "name": "Ак Барс Онлайн"
+        },
+        {
+          "package": "ru.abdt.qrscanner",
+          "name": "Сканер банковских накладных"
+        }
+      ]
+    },
+    {
+      "developer": "МТС Деньги / МТС Банк",
+      "rustore_id": "qaaoz2oy",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.lewis.dbo",
+          "name": "МТС Деньги"
+        },
+        {
+          "package": "ru.mts.bank",
+          "name": "МТС Деньги (ru.mts.bank)"
+        },
+        {
+          "package": "mtsit.com.finservice",
+          "name": "МТС Инвестиции: акции, биржа"
+        }
+      ]
+    },
+    {
+      "developer": "ОТП Банк",
+      "rustore_id": "f1dcd1cf",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.otpbank.mobile",
+          "name": "ОТП Банк Онлайн"
+        },
+        {
+          "package": "ru.otpbank.otpconnect",
+          "name": "ОТП Коннект"
+        }
+      ]
+    },
+    {
+      "developer": "МКБ",
+      "rustore_id": "09b9fe29",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "com.brickman.msgapp",
+          "name": "M.Chat"
+        },
+        {
+          "package": "ru.mkbb.mobile",
+          "name": "МКБ Бизнес 2.0"
+        },
+        {
+          "package": "ru.mkb.mobile",
+          "name": "МКБ Онлайн"
+        }
+      ]
+    },
+    {
+      "developer": "МЭШ",
+      "rustore_id": "7da78d43",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.mes.sputnik.fgis",
+          "name": "Cпутник"
+        },
+        {
+          "package": "ru.mos.mes",
+          "name": "Библиотека МЭШ"
+        },
+        {
+          "package": "ru.mes.dnevnik",
+          "name": "Дневник МЭШ"
+        },
+        {
+          "package": "ru.mos.school.journal",
+          "name": "Журнал МЭШ"
+        },
+        {
+          "package": "ru.mes.diary.po",
+          "name": "Колледж МЭШ"
+        },
+        {
+          "package": "ru.digitalcenter.elkr",
+          "name": "Маяк ДОНМ"
+        },
+        {
+          "package": "ru.mes.dnevnik.fgis",
+          "name": "Моя школа Дневник"
+        },
+        {
+          "package": "ru.mes.journal.fgis",
+          "name": "Моя школа Журнал"
+        }
+      ]
+    },
+    {
+      "developer": "mos.ru / Мой ID",
+      "rustore_id": "2fc01da6",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "com.tdm.messenger",
+          "name": "TDM Messenger"
+        },
+        {
+          "package": "ru.mos.polls",
+          "name": "Активный Гражданин"
+        },
+        {
+          "package": "ru.mos.amina.app",
+          "name": "Амина"
+        },
+        {
+          "package": "ru.mos.gz",
+          "name": "Город Заданий"
+        },
+        {
+          "package": "ru.altarix.mos.pgu",
+          "name": "Госуслуги Москвы"
+        },
+        {
+          "package": "ru.mos.cms.erzapp",
+          "name": "ЕРЗ. Мои задания"
+        },
+        {
+          "package": "ru.mos.aiso.m",
+          "name": "Играй-Помогай"
+        },
+        {
+          "package": "ru.mos.analytics.app.prod",
+          "name": "Калейдоскоп+"
+        },
+        {
+          "package": "ru.dit.smartstaff",
+          "name": "Команда Москвы"
+        },
+        {
+          "package": "ru.dit.inventarization",
+          "name": "МобИнвент"
+        },
+        {
+          "package": "ru.mos.cms.lkyo",
+          "name": "Мои задания (очистка кровли)"
+        },
+        {
+          "package": "ru.mos.myid",
+          "name": "Мой id"
+        },
+        {
+          "package": "org.ts.mapp",
+          "name": "Мосбилет: Контролёр"
+        },
+        {
+          "package": "com.moscowsport",
+          "name": "Московский Спорт"
+        },
+        {
+          "package": "ru.mos.pet",
+          "name": "Моспитомец"
+        },
+        {
+          "package": "ru.mos.app",
+          "name": "Моя Москва — приложение mos.ru"
+        },
+        {
+          "package": "ru.mos.ourcity",
+          "name": "Наш город"
+        },
+        {
+          "package": "ru.open.gisokmp",
+          "name": "Открытый контроль"
+        },
+        {
+          "package": "ru.mos.um",
+          "name": "Узнай Москву"
+        },
+        {
+          "package": "com.discover.moscow.lite",
+          "name": "Узнай Москву Лайт"
+        },
+        {
+          "package": "ru.mos.MskLongevity",
+          "name": "Учёт занятий"
+        },
+        {
+          "package": "ru.mos.ed",
+          "name": "Электронный дом Москва"
+        }
+      ]
+    },
+    {
+      "developer": "Московский транспорт / Метро Москвы",
+      "rustore_id": "8c1fc8f1",
+      "category": "yellow",
+      "apps": [
+        {
+          "package": "ru.mosmetro.metro",
+          "name": "Метро Москвы – карта и схема"
+        },
+        {
+          "package": "ru.codd.areopad",
+          "name": "Мои совещания"
+        },
+        {
+          "package": "ru.mosgorpass",
+          "name": "Московский транспорт"
+        },
+        {
+          "package": "ru.mosparking.appnew",
+          "name": "Парковки России"
+        },
+        {
+          "package": "ru.mos.helper",
+          "name": "Помощник Москвы"
+        },
+        {
+          "package": "ru.megapolis.rms.servicedesk",
+          "name": "ПРОинфраструктура"
+        },
+        {
+          "package": "moscow.mttech.skk",
+          "name": "СКК"
+        },
+        {
+          "package": "ru.ruliapp",
+          "name": "ЦОДД.Гараж"
+        }
+      ]
+    },
+    {
+      "developer": "RUTUBE",
+      "rustore_id": "f384b98f",
+      "category": "green",
+      "apps": [
+        {
+          "package": "ru.rutube.app.tv",
+          "name": "RUTUBE"
+        },
+        {
+          "package": "ru.rutube.RutubeKids",
+          "name": "RUTUBE Детям — мультики, видео"
+        },
+        {
+          "package": "ru.rutube.app",
+          "name": "RUTUBE: видео, шоу, трансляции"
+        },
+        {
+          "package": "ru.rutube.studio",
+          "name": "Студия RUTUBE"
+        }
+      ]
+    },
+    {
+      "developer": "Иви",
+      "rustore_id": "25cb8eb5",
+      "category": "green",
+      "apps": [
+        {
+          "package": "ru.ivi.client",
+          "name": "Иви: сериалы, фильмы, мультики, ТВ и спорт"
+        }
+      ]
+    },
+    {
+      "developer": "ВкусВилл",
+      "rustore_id": "55a9d1b1",
+      "category": "green",
+      "apps": [
+        {
+          "package": "ru.techvill.chat",
+          "name": "ВВмост"
+        },
+        {
+          "package": "ru.vkusvill",
+          "name": "ВкусВилл: доставка продуктов на дом ・ заказ еды"
+        },
+        {
+          "package": "com.vkusvill.courier",
+          "name": "ВкусВилл: Курьер"
+        },
+        {
+          "package": "com.vkusvill.vacancy",
+          "name": "ВкусВилл: Работа и Вакансии"
+        }
+      ]
+    },
+    {
+      "developer": "ЛЭТУАЛЬ",
+      "rustore_id": "6a0a0c47",
+      "category": "green",
+      "apps": [
+        {
+          "package": "ru.letu",
+          "name": "ЛЭТУАЛЬ: косметика, парфюмерия"
+        },
+        {
+          "package": "ru.alcor.letu.intranet",
+          "name": "МОЙ ЛЭТУАЛЬ"
+        }
+      ]
+    },
+    {
+      "developer": "X5 (Пятёрочка, Чижик и др.)",
+      "rustore_id": "9607cd14",
+      "category": "green",
+      "apps": [
+        {
+          "package": "ru.x5.omni",
+          "name": "5 POST"
+        },
+        {
+          "package": "ru.x5.foodru.rs",
+          "name": "Food.ru: пошаговые рецепты"
+        },
+        {
+          "package": "ru.x5.mrm_android.personalDevice",
+          "name": "UNA"
+        },
+        {
+          "package": "ru.x5.wrs2",
+          "name": "WRS"
+        },
+        {
+          "package": "ru.x5.x5job",
+          "name": "X5 Jobs: найти вакансии курьером или сборщиком"
+        },
+        {
+          "package": "ru.x5.rooms",
+          "name": "X5 Rooms"
+        },
+        {
+          "package": "com.xfivetech.superapp",
+          "name": "X5 Клуб: доставка продуктов"
+        },
+        {
+          "package": "ru.x5.key",
+          "name": "X5 Ключ"
+        },
+        {
+          "package": "ru.x5.mfpnew",
+          "name": "X5 Логистика"
+        },
+        {
+          "package": "ru.x5.opermax.aura",
+          "name": "Аура"
+        },
+        {
+          "package": "ru.pyaterochka.app.browser",
+          "name": "Пятёрочка: доставка продуктов"
+        },
+        {
+          "package": "ru.x5.wl.slata",
+          "name": "Слата X5 Клуб"
+        },
+        {
+          "package": "club.chizhik",
+          "name": "Чижик – доставка продуктов"
+        }
+      ]
+    }
+  ]
+}

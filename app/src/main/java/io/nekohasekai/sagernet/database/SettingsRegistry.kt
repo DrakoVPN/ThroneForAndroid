@@ -189,8 +189,8 @@ object SettingsRegistry {
 
     // ------------------------------------------------------------------------------------------------ tun
 
-    /** Android 9000 (decision D2; desktop 1500). */
-    @JvmField val VPN_MTU = int("vpn_mtu", 9000, Host, reload = true) { it in 1000..10000 }
+    /** 1500, as on the desktop. */
+    @JvmField val VPN_MTU = int("vpn_mtu", 1500, Host, reload = true) { it in 1000..10000 }
     @JvmField val VPN_IPV6 = bool("vpn_ipv6", false, Host, reload = true)
     @JvmField val VPN_TUN_IPV4_CIDR = string("vpn_tun_ipv4_cidr", DEFAULT_TUN_IPV4_CIDR, Host, reload = true) {
         SettingValidators.isCidr(it, ipv6 = false)
@@ -326,7 +326,7 @@ object SettingsRegistry {
     @JvmField val NET_USE_PROXY = bool("net_use_proxy", false)
     @JvmField val NET_INSECURE = bool("net_insecure", false)
     /** Sign-encoded minutes like [ROUTE_AUTO_UPDATE]. */
-    @JvmField val SUB_AUTO_UPDATE = int("sub_auto_update", -30)
+    @JvmField val SUB_AUTO_UPDATE = int("sub_auto_update", 1440)
     /** Epoch seconds. */
     @JvmField val SUB_AUTO_UPDATE_LAST = long("sub_auto_update_last", 0L) { it >= 0 }
     @JvmField val SUB_CLEAR = bool("sub_clear", false)
@@ -462,8 +462,8 @@ object SettingsRegistry {
     /** 0 XHTTP only, 1 XHTTP and Reality, 2 all VLESS (Const.hpp:70-75). */
     @JvmField val XRAY_VLESS_PREFERENCE = int("xray_vless_preference", 1) { it in 0..2 }
     /** Where geoip.dat / geosite.dat come from when an Xray config needs them (SettingsRepo.h:305-307). */
-    @JvmField val XRAY_GEOIP_URL = string("xray_geoip_url", "https://github.com/Loyalsoldier/v2ray-rules-dat/raw/release/geoip.dat", reload = true)
-    @JvmField val XRAY_GEOSITE_URL = string("xray_geosite_url", "https://github.com/Loyalsoldier/v2ray-rules-dat/raw/release/geosite.dat", reload = true)
+    @JvmField val XRAY_GEOIP_URL = string("xray_geoip_url", "https://github.com/XTLS/Xray-core/releases/latest/download/geoip.dat", reload = true)
+    @JvmField val XRAY_GEOSITE_URL = string("xray_geosite_url", "https://github.com/XTLS/Xray-core/releases/latest/download/geosite.dat", reload = true)
     @JvmField val SKIP_CERT = bool("skip_cert", false, reload = true)
     @JvmField val USE_MOZILLA_CERTS = bool("use_mozilla_certs", false, reload = true)
     /** Xray otherwise trusts only its built-in root certificates (SettingsRepo.h). */

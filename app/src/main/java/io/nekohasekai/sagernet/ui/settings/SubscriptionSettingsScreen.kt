@@ -11,6 +11,7 @@ import io.nekohasekai.sagernet.group.RequestIdentity
 import io.nekohasekai.sagernet.group.SubscriptionScheduler
 import io.nekohasekai.sagernet.ktx.USER_AGENT
 import moe.matsuri.nb4a.ui.SimpleMenuPreference
+import kotlin.math.abs
 
 /**
  * Basic Settings › Subscription (dialog_basic_settings.ui, Subscription tab) and the network knobs of the app's own
@@ -29,7 +30,7 @@ class SubscriptionSettingsFragment : SettingsScreenFragment(R.xml.settings_subsc
 
         bindAutoUpdate(
             KEY_AUTO_UPDATE, KEY_AUTO_UPDATE_INTERVAL, DataStore::subAutoUpdate,
-            -SettingsRegistry.SUB_AUTO_UPDATE.default, SubscriptionScheduler::schedule,
+            abs(SettingsRegistry.SUB_AUTO_UPDATE.default), SubscriptionScheduler::schedule,
         )
 
         for ((key, tip) in listOf(

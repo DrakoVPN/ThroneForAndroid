@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.Process
 import android.view.View
 import androidx.core.view.isVisible
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.SettingsRegistry
@@ -26,6 +27,8 @@ class AppManagerActivity :
 
     /** The [state] whose reload was offered last, or that the service started with. */
     private var offered = 0
+
+    private var updatingBlockExcluded = false
 
     override fun initialSelection(savedInstanceState: Bundle?) = DataStore.individual.lines()
 
@@ -67,7 +70,14 @@ class AppManagerActivity :
             showGuards()
         }
         binding.blockExcludedApps.isChecked = DataStore.blockExcludedApps
-        binding.blockExcludedApps.setOnCheckedChangeListener { _, isChecked -> DataStore.blockExcludedApps = isChecked }
+        binding.blockExcludedApps.setOnCheckedChangeListener { _, isChecked ->
+            if (updatingBlockExcluded) return@setOnCheckedChangeListener
+            when {
+                isChecked -> DataStore.blockExcludedApps = true
+                !DataStore.blockExcludedApps -> setBlockExcludedChecked(true)
+                else -> confirmDisableBlockExcludedApps()
+            }
+        }
         binding.portPassword.setOnClickListener { setPortPassword() }
         binding.bypassGroup.post {
             val chip = findViewById<View>(binding.bypassGroup.checkedChipId) ?: return@post
@@ -103,6 +113,26 @@ class AppManagerActivity :
         DataStore.proxyApps = true
     }
 
+    private fun setBlockExcludedChecked(checked: Boolean) {
+        if (binding.blockExcludedApps.isChecked == checked) return
+        updatingBlockExcluded = true
+        binding.blockExcludedApps.isChecked = checked
+        updatingBlockExcluded = false
+    }
+
+    private fun confirmDisableBlockExcludedApps() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.block_excluded_apps_disable_title)
+            .setMessage(R.string.block_excluded_apps_disable_message)
+            .setNegativeButton(R.string.no) { _, _ -> setBlockExcludedChecked(true) }
+            .setPositiveButton(R.string.yes) { _, _ ->
+                DataStore.blockExcludedApps = false
+                setBlockExcludedChecked(false)
+            }
+            .setOnCancelListener { setBlockExcludedChecked(true) }
+            .show()
+    }
+
     /** What keeps the excluded apps out, shown with a mode: the tun's rule, and a password while the port has none. */
     private fun showGuards() {
         val excludes = DataStore.proxyApps
@@ -136,7 +166,10 @@ class AppManagerActivity :
             R.string.confirm_replace,
         ) {
             whenLoaded {
-                val proxied = NGUtil.readTextFromAssets(app, "proxy_packagename.txt").lines().toSet()
+                val proxied = NGUtil.readTextFromAssets(app, "proxy_packagename.txt").lines()
+                    .map { it.substringBefore('#').trim() }
+                    .filter { it.isNotEmpty() }
+                    .toSet()
                 val bypass = DataStore.bypass
                 val listed = rows.filter { !it.byName }
                 val wanted = listed.filter { (it.packageName in proxied || it.uid == Process.SYSTEM_UID) != bypass }

@@ -896,6 +896,8 @@
     <string name="picker_selected">%d selected</string>
     <string name="app_not_installed">%s (not installed)</string>
     <string name="block_excluded_apps">Keep excluded apps out</string>
+    <string name="block_excluded_apps_disable_title">Disable excluded-app protection?</string>
+    <string name="block_excluded_apps_disable_message">If disabled, excluded apps can bind sockets to the tun and send traffic through the VPN, bypassing the exclusion. Their normal traffic stays direct.</string>
     <string name="apps_port_password">Protect port %1$d</string>
     <string name="apps_port_password_set">Port %1$d now asks for a password</string>
     <string name="apps_port_password_show">Show</string>
@@ -3800,4 +3802,30 @@
     <string name="lan_network_hotspot">Hotspot</string>
     <string name="lan_network_usb">USB</string>
     <string name="lan_network_bluetooth">Bluetooth</string>
+
+    <!-- Antivirus -->
+    <string name="menu_antivirus">Antivirus</string>
+    <string name="antivirus_refresh">Refresh list</string>
+    <string name="antivirus_summary_found">Unwanted apps installed: %1$d. It is recommended to remove them.</string>
+    <string name="antivirus_summary_none">No unwanted apps found.</string>
+    <string name="antivirus_caption">List: %1$d apps. They are automatically excluded from the VPN.</string>
+    <string name="antivirus_caption_updated">List: %1$d apps, updated %2$s. They are automatically excluded from the VPN.</string>
+    <string name="antivirus_remove">Remove</string>
+    <string name="antivirus_remove_all">Remove all</string>
+    <string name="antivirus_remove_all_title">Remove unwanted apps?</string>
+    <string name="antivirus_remove_all_message">The system will ask you to confirm removal of %1$d apps one by one.</string>
+    <string name="antivirus_remove_failed">No app found to remove this package.</string>
+    <string name="antivirus_refresh_success">List updated: %1$d apps</string>
+    <string name="antivirus_refresh_failed">Could not update the list: %1$s</string>
+    <string name="antivirus_refresh_empty">The downloaded list is empty.</string>
+    <string name="antivirus_category_max">Maximum danger</string>
+    <string name="antivirus_category_red">Red</string>
+    <string name="antivirus_category_yellow">Yellow</string>
+    <string name="antivirus_category_green">Green</string>
+    <string name="antivirus_desc_max">MAX messenger</string>
+    <string name="antivirus_desc_red">Services from the white list</string>
+    <string name="antivirus_desc_yellow">Other unwanted</string>
+    <string name="antivirus_desc_green">Questionable</string>
+    <string name="dangerous_app_warning_title">Detected %1$s</string>
+    <string name="dangerous_app_warning_message">Using %1$s on the same phone with a VPN is extremely dangerous. Continue at your own risk.</string>
 </resources>

@@ -50,6 +50,7 @@ import io.nekohasekai.sagernet.ktx.launchCustomTab
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.database.SettingsMapper
 import io.nekohasekai.sagernet.outbound.`import`.ProfileImport
+import io.nekohasekai.sagernet.ui.antivirus.AntivirusFragment
 import io.nekohasekai.sagernet.ui.profiles.ProfileTests
 import io.nekohasekai.sagernet.ui.route.RouteImports
 import io.nekohasekai.sagernet.ui.settings.DnsSettingsFragment
@@ -94,11 +95,15 @@ class MainActivity : ThemedActivity(),
                 Logs.w("Failed to set excludeFromRecents: ${e.message}")
             }
         }
+
+        private val DANGEROUS_APPS = arrayOf("ru.oneme.app", "com.yandex.browser")
     }
 
     lateinit var binding: LayoutMainBinding
     lateinit var navigation: NavigationView
     private var currentMainFragment: ToolbarFragment? = null
+    private var dangerousDialogShowing = false
+    private val dangerousDialogQueue = ArrayDeque<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -224,6 +229,7 @@ class MainActivity : ThemedActivity(),
                 }
                 .show()
         }
+        if (savedInstanceState == null && isLauncherIntent(intent)) checkDangerousApps()
     }
 
     override fun onResume() {
@@ -256,6 +262,40 @@ class MainActivity : ThemedActivity(),
 
     fun applyHideFromRecentApps(hide: Boolean) = applyHideFromRecentApps(this, hide)
 
+    private fun isLauncherIntent(intent: Intent?): Boolean {
+        val categories = intent?.categories
+        return intent?.action == Intent.ACTION_MAIN && categories != null &&
+            (Intent.CATEGORY_LAUNCHER in categories || Intent.CATEGORY_LEANBACK_LAUNCHER in categories)
+    }
+
+    private fun checkDangerousApps() {
+        if (isFinishing || isDestroyed || dangerousDialogShowing) return
+        val names = DANGEROUS_APPS.mapNotNull { packageName ->
+            val info = runCatching { packageManager.getApplicationInfo(packageName, 0) }.getOrNull()
+                ?: return@mapNotNull null
+            runCatching { info.loadLabel(packageManager).toString() }.getOrNull()
+                ?.takeIf { it.isNotBlank() } ?: packageName
+        }
+        if (names.isEmpty()) return
+        dangerousDialogQueue.clear()
+        dangerousDialogQueue.addAll(names)
+        showNextDangerousAppDialog()
+    }
+
+    private fun showNextDangerousAppDialog() {
+        val appName = dangerousDialogQueue.removeFirstOrNull() ?: return
+        dangerousDialogShowing = true
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.dangerous_app_warning_title, appName))
+            .setMessage(getString(R.string.dangerous_app_warning_message, appName))
+            .setPositiveButton(android.R.string.ok, null)
+            .setOnDismissListener {
+                dangerousDialogShowing = false
+                if (!isFinishing && !isDestroyed) showNextDangerousAppDialog()
+            }
+            .show()
+    }
+
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -268,6 +308,7 @@ class MainActivity : ThemedActivity(),
         }
 
         handleImportIntent(intent)
+        if (isLauncherIntent(intent)) checkDangerousApps()
     }
 
     /** VIEW links and files, SEND / SEND_MULTIPLE streams and texts, and the texts of the QR scanner ([EXTRA_IMPORT_TEXTS]). */
@@ -442,6 +483,7 @@ class MainActivity : ThemedActivity(),
 
             R.id.nav_group -> displayFragment(GroupFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
+            R.id.nav_antivirus -> displayFragment(AntivirusFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
             R.id.nav_backup -> displayFragment(BackupHostFragment())
             R.id.nav_logcat -> displayFragment(LogcatFragment())

@@ -415,6 +415,8 @@
     <string name="anytls_min_idle_session">最小空闲会话数</string>
     <string name="app_not_installed">%s（未安装）</string>
     <string name="block_excluded_apps">不让被排除的应用进入</string>
+    <string name="block_excluded_apps_disable_title">关闭“不让被排除的应用进入”？</string>
+    <string name="block_excluded_apps_disable_message">关闭后，被排除的应用可以绑定到 tun 的套接字，并通过 VPN 发送流量，从而绕过排除规则。它们的正常流量仍然直连。</string>
     <string name="apps_port_password">保护端口 %1$d</string>
     <string name="apps_port_password_set">端口 %1$d 现在需要密码</string>
     <string name="apps_port_password_show">查看</string>

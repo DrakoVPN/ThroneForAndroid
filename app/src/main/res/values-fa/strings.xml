@@ -419,6 +419,8 @@
     <string name="anytls_min_idle_session">حداقل نشست‌های بیکار</string>
     <string name="app_not_installed">%s (نصب نشده)</string>
     <string name="block_excluded_apps">راه ندادن برنامه‌های مستثنا</string>
+    <string name="block_excluded_apps_disable_title">غیرفعال کردن «راه ندادن برنامه‌های مستثنا»؟</string>
+    <string name="block_excluded_apps_disable_message">در صورت غیرفعال کردن، برنامه‌های مستثنا می‌توانند سوکت‌ها را به tun متصل کرده و ترافیک را از VPN عبور دهند و قاعده استثنا را دور بزنند. ترافیک عادی آن‌ها همچنان مستقیم می‌ماند.</string>
     <string name="apps_port_password">محافظت از پورت %1$d</string>
     <string name="apps_port_password_set">پورت %1$d حالا رمز می‌خواهد</string>
     <string name="apps_port_password_show">نمایش</string>

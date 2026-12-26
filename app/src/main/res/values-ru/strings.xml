@@ -396,6 +396,8 @@
     <string name="anytls_min_idle_session">Минимум простаивающих сессий</string>
     <string name="app_not_installed">%s (не установлено)</string>
     <string name="block_excluded_apps">Не пускать исключённые</string>
+    <string name="block_excluded_apps_disable_title">Отключить «Не пускать исключённые»?</string>
+    <string name="block_excluded_apps_disable_message">Если отключить, исключённые приложения смогут привязывать сокеты к tun и проводить трафик через VPN в обход исключения. Их обычный трафик при этом остаётся напрямую.</string>
     <string name="apps_port_password">Защитить порт %1$d</string>
     <string name="apps_port_password_set">Порт %1$d теперь требует пароль</string>
     <string name="apps_port_password_show">Показать</string>
@@ -3768,4 +3770,30 @@
     <string name="lan_network_hotspot">Точка доступа</string>
     <string name="lan_network_usb">USB</string>
     <string name="lan_network_bluetooth">Bluetooth</string>
+
+    <!-- Antivirus -->
+    <string name="menu_antivirus">Антивирус</string>
+    <string name="antivirus_refresh">Обновить список</string>
+    <string name="antivirus_summary_found">Обнаружено нежелательных приложений: %1$d. Рекомендуется удалить их.</string>
+    <string name="antivirus_summary_none">Нежелательные приложения не найдены.</string>
+    <string name="antivirus_caption">В списке: %1$d приложений. Они автоматически исключаются из VPN.</string>
+    <string name="antivirus_caption_updated">В списке: %1$d приложений, обновлён %2$s. Они автоматически исключаются из VPN.</string>
+    <string name="antivirus_remove">Удалить</string>
+    <string name="antivirus_remove_all">Удалить все</string>
+    <string name="antivirus_remove_all_title">Удалить нежелательные приложения?</string>
+    <string name="antivirus_remove_all_message">Система предложит подтвердить удаление %1$d приложений по очереди.</string>
+    <string name="antivirus_remove_failed">Не найдено приложение для удаления этого пакета.</string>
+    <string name="antivirus_refresh_success">Список обновлён: %1$d приложений</string>
+    <string name="antivirus_refresh_failed">Не удалось обновить список: %1$s</string>
+    <string name="antivirus_refresh_empty">Загруженный список пуст.</string>
+    <string name="antivirus_category_max">Максимальная опасность</string>
+    <string name="antivirus_category_red">Красный</string>
+    <string name="antivirus_category_yellow">Жёлтый</string>
+    <string name="antivirus_category_green">Зелёный</string>
+    <string name="antivirus_desc_max">Мессенджер MAX</string>
+    <string name="antivirus_desc_red">Сервисы из белого списка</string>
+    <string name="antivirus_desc_yellow">Прочие нежелательные</string>
+    <string name="antivirus_desc_green">Под вопросом</string>
+    <string name="dangerous_app_warning_title">Обнаружен %1$s</string>
+    <string name="dangerous_app_warning_message">Использовать %1$s на одном телефоне с VPN - крайне опасно. Продолжайте на свой страх и риск.</string>
 </resources>

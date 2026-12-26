@@ -75,6 +75,11 @@ object XrayGeoAssets {
             "https://github.com/v2fly/geoip/releases/latest/download/geoip.dat",
             "https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat",
         ),
+        Provider(
+            "XTLS",
+            "https://github.com/XTLS/Xray-core/releases/latest/download/geoip.dat",
+            "https://github.com/XTLS/Xray-core/releases/latest/download/geosite.dat",
+        ),
     )
 
     /** [bytes] of [file] so far, of [total] (-1 when the server does not say). */

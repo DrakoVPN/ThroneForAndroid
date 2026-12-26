@@ -59,7 +59,7 @@ data class GeneratorSettings(
     /** DataStore.rootVpnRedirect (Android-only): VPN mode's tun gets `auto_redirect`, which root runs for the platform. */
     val rootVpnRedirect: Boolean = false,
     /** vpn_mtu (SettingsRepo.h:236); a [hiddenRootTun] takes 1500 instead. */
-    val tunMtu: Int = 9000,
+    val tunMtu: Int = 1500,
     /** vpn_strict_route (SettingsRepo.h:222-231); always true on Android (no setting). */
     val tunStrictRoute: Boolean = true,
     /** vpn_tun_ipv4_cidr (SettingsRepo.h:240). */
