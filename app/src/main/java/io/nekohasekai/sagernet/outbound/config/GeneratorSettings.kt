@@ -63,7 +63,7 @@ data class GeneratorSettings(
     /** vpn_strict_route (SettingsRepo.h:222-231); always true on Android (no setting). */
     val tunStrictRoute: Boolean = true,
     /** vpn_tun_ipv4_cidr (SettingsRepo.h:240). */
-    val tunIPv4Cidr: String = "172.19.0.1/24",
+    val tunIPv4Cidr: String = "192.168.100.1/24",
     /** vpn_tun_ipv6_cidr (SettingsRepo.h:241). */
     val tunIPv6Cidr: String = "fdfe:dcba:9876::1/96",
     /** vpn_ipv6 (SettingsRepo.h:239). */

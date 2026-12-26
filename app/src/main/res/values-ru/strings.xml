@@ -150,6 +150,7 @@
 <string name="port_proxy">Порт прокси SOCKS5</string>
 <string name="disable_mixed_inbound">Отключить смешанный вход (mixed)</string>
 <string name="disable_mixed_inbound_sum">Чистый вход TUN; не прослушивать локальный порт прокси</string>
+<string name="mixed_inbound_warning">Приложения из рабочего профиля увидят ваш инбаунд. Используйте с осторожностью.</string>
 <string name="mixed_inbound_disabled">Отключено</string>
 <string name="disable_mixed_inbound_proxy_toast">Отключение действует только в режиме VPN; текущий порт прослушивания: %1$d</string>
 <string name="preview_version_hint">Это приложение является предварительной версией и может содержать множество проблем. Если вы не хотите тестировать его, скачайте релизную версию с GitHub!</string>
@@ -680,7 +681,7 @@
     <string name="confirm_restore">Восстановить</string>
     <string name="congestion_control">Управление перегрузкой</string>
     <string name="custom_config_type">Тип конфигурации</string>
-    <string name="custom_inbound">Пользовательский входящий</string>
+    <string name="custom_inbound">Пользовательский инбаунд</string>
     <string name="dial_connect_timeout">Тайм-аут подключения</string>
     <string name="dial_reuse_addr">Повторное использование адреса</string>
     <string name="dial_settings">Настройки набора</string>
@@ -851,6 +852,7 @@
     <string name="hysteria_server_ports">Диапазоны прыжков по портам</string>
     <string name="inbound_auth">Включить авторизацию</string>
     <string name="inbound_auth_sum">Клиенты должны отправлять имя пользователя и пароль ниже</string>
+<string name="inbound_auth_warning">Не отключайте авторизацию: любой сможет воспользоваться вашим инбаундом</string>
     <string name="invalid_cidr">Недопустимый CIDR: %s</string>
     <string name="invalid_dns_address">Недопустимый адрес DNS: %s</string>
     <string name="invalid_duration">Недопустимая длительность: %s</string>
@@ -1264,7 +1266,7 @@
     <string name="settings_dns_sum">DNS-серверы, FakeIP, предопределённые ответы, кэш</string>
     <string name="settings_general">Основные</string>
     <string name="settings_general_sum">Режим службы, автоподключение, поведение соединения</string>
-    <string name="settings_inbound">Входящие</string>
+    <string name="settings_inbound">Инбаунды</string>
     <string name="settings_inbound_sum">Локальный порт прокси, доступ из LAN, аутентификация</string>
     <string name="settings_presets">Пресеты</string>
     <string name="settings_presets_sum">Мультиплексирование, фрагментация TLS, uTLS, значения HTTP/2 и QUIC по умолчанию</string>

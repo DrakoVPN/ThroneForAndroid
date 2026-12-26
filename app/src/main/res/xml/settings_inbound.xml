@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference
+        android:layout="@layout/layout_preference_warning"
+        app:icon="@drawable/ic_baseline_warning_error"
+        app:isPreferenceVisible="false"
+        app:key="mixedInboundWarning"
+        app:persistent="false"
+        app:selectable="false"
+        app:summary="@string/mixed_inbound_warning" />
+
     <PreferenceCategory app:title="@string/cag_mixed_inbound">
         <SwitchPreference
             app:icon="@drawable/ic_baseline_block_24"
@@ -34,6 +44,14 @@
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/cag_authentication">
+        <Preference
+            android:layout="@layout/layout_preference_warning"
+            app:icon="@drawable/ic_baseline_warning_error"
+            app:isPreferenceVisible="false"
+            app:key="inboundAuthWarning"
+            app:persistent="false"
+            app:selectable="false"
+            app:summary="@string/inbound_auth_warning" />
         <SwitchPreference
             app:icon="@drawable/ic_baseline_lock_24"
             app:key="inbound_auth"

@@ -6,8 +6,10 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.ktx.runOnIoDispatcher
+import io.nekohasekai.sagernet.route.OutboundIds
 import io.nekohasekai.sagernet.route.RouteDns
 import io.nekohasekai.sagernet.route.RouteProfile
+import io.nekohasekai.sagernet.route.RouteShare
 import io.nekohasekai.sagernet.route.RuleSetCatalog
 import java.io.IOException
 import java.util.concurrent.Callable
@@ -16,18 +18,45 @@ import java.util.concurrent.CopyOnWriteArrayList
 /** The route profile repository (the desktop's RoutesRepo) over `route_profiles` / `route_rules`. */
 object RouteManager {
 
+    const val DEFAULT_ROUTE_URL = "https://raw.githubusercontent.com/throneproj/routeprofiles/profile/Bypass_Russia"
+    private const val DEFAULT_ROUTE_NAME = "Bypass Russia"
+
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
 
     private var observing = false
 
     private val dao get() = SagerDatabase.routeDao
 
-    /** Every profile in the user's order; an empty table is given the Default profile first. */
+    /** Every profile in the user's order; an empty table is given the default profile first. */
     fun all(): List<RouteProfile> {
         val profiles = load()
         if (profiles.isNotEmpty()) return profiles
         ensureDefault()
         return load()
+    }
+
+    /** The routing profile a new install starts with: the bundled snapshot of [DEFAULT_ROUTE_URL] as a remote profile. */
+    fun defaultProfile(): RouteProfile {
+        val p = RouteProfile().apply {
+            name = DEFAULT_ROUTE_NAME
+            default_outbound_id = OutboundIds.PROXY
+            is_remote = true
+            remote_url = DEFAULT_ROUTE_URL
+            auto_update = true
+        }
+        val imported = RouteRepo.snapshot(DEFAULT_ROUTE_URL)?.let { RouteShare.fromShareInput(it, profileIdResolver()) }
+        val snapshot = imported?.profile
+        if (snapshot != null) {
+            p.name = snapshot.name.ifBlank { DEFAULT_ROUTE_NAME }
+            p.default_outbound_id = snapshot.default_outbound_id
+            p.rules = snapshot.rules.mapTo(ArrayList()) { rule -> rule.copy().also { it.remote = true } }
+            if (imported.warnings.isNotEmpty()) {
+                Logs.w("Default routing profile snapshot: ${imported.warnings.joinToString("; ")}")
+            }
+        } else if (imported != null) {
+            Logs.w("Default routing profile snapshot: ${imported.fatal}")
+        }
+        return p
     }
 
     fun get(id: Long): RouteProfile? = SagerDatabase.instance.runInTransaction(Callable {
@@ -50,7 +79,7 @@ object RouteManager {
     /** [current] for [stored], the profile current_route_id names. */
     private fun currentOf(stored: RouteProfile?): RouteProfile {
         if (stored != null && !stored.is_raw) return stored
-        val first = usable().firstOrNull() ?: RouteProfile.defaultProfile().also { save(it) }
+        val first = usable().firstOrNull() ?: defaultProfile().also { save(it) }
         if (stored == null) DataStore.currentRouteId = first.id
         return first
     }
@@ -201,7 +230,7 @@ object RouteManager {
 
     fun ensureDefault() {
         SagerDatabase.instance.runInTransaction {
-            if (dao.count() == 0L) save(RouteProfile.defaultProfile())
+            if (dao.count() == 0L) save(defaultProfile())
         }
     }
 

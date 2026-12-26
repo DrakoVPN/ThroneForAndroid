@@ -39,6 +39,7 @@
     <string name="port_proxy">Proxy port</string>
     <string name="disable_mixed_inbound">Disable mixed inbound</string>
     <string name="disable_mixed_inbound_sum">Pure TUN inbound; do not listen on the local proxy port</string>
+    <string name="mixed_inbound_warning">Apps from the work profile will see your inbound. Use with caution.</string>
     <string name="mixed_inbound_disabled">Disabled</string>
     <string name="disable_mixed_inbound_proxy_toast">Disabling only takes effect in VPN mode; currently listening on port: %1$d</string>
     <string name="allow_access">Allow connections from the LAN</string>
@@ -739,6 +740,7 @@
     <string name="random_inbound_port_sum">Pick a free port each time the service starts</string>
     <string name="inbound_auth">Enable authorization</string>
     <string name="inbound_auth_sum">Clients must send the username and password below</string>
+    <string name="inbound_auth_warning">Do not disable authorization: anyone will be able to use your inbound</string>
     <string name="custom_inbound">Custom inbound</string>
     <string name="vpn_ipv6">Tun IPv6</string>
     <string name="vpn_ipv6_sum">Give the tun an IPv6 address and route IPv6 through it</string>

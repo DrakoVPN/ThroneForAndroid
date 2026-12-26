@@ -38,7 +38,6 @@ import io.nekohasekai.sagernet.outbound.json.JsonArray
 import io.nekohasekai.sagernet.outbound.json.JsonInput
 import io.nekohasekai.sagernet.outbound.json.JsonValues
 import io.nekohasekai.sagernet.route.OutboundIds
-import io.nekohasekai.sagernet.route.RouteProfile
 import io.nekohasekai.sagernet.route.RuleType
 import java.io.File
 import java.io.InputStream
@@ -521,7 +520,7 @@ object BackupRestore {
             // GroupsRepo's NormalizePins on load, once for the restored groups: the pins head their order.
             if (choice.profiles) for (gid in SagerDatabase.groupDao.idsWithPins()) ProfileManager.normalizePinsLocked(gid)
             if (choice.routes && (db.longQuery("SELECT COUNT(*) FROM `$ROUTE_PROFILES` WHERE `is_raw` = 0") ?: 0L) == 0L) {
-                RouteManager.save(RouteProfile.defaultProfile())
+                RouteManager.save(RouteManager.defaultProfile())
             }
             fixSelection(db, choice, staged, fromAndroid, lanWasOn, warnings)
             db.query("PRAGMA foreign_key_check").use { c ->

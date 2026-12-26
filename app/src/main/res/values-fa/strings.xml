@@ -26,6 +26,7 @@
     <string name="port_proxy">پورت پراکسی</string>
     <string name="disable_mixed_inbound">غیرفعال کردن ورودی ترکیبی</string>
     <string name="disable_mixed_inbound_sum">ورودی خالص TUN؛ عدم گوش دادن روی پورت پراکسی محلی</string>
+    <string name="mixed_inbound_warning">برنامه‌های نمایه کاری ورودی شما را خواهند دید. با احتیاط استفاده کنید.</string>
     <string name="mixed_inbound_disabled">غیرفعال</string>
     <string name="disable_mixed_inbound_proxy_toast">غیرفعال‌سازی فقط در حالت VPN اعمال می‌شود؛ پورت گوش دادن فعلی: %1$d</string>
     <string name="allow_access">اجازه اتصال از شبکه محلی</string>
@@ -871,6 +872,7 @@
     <string name="hysteria_server_ports">محدوده‌های پرش پورت</string>
     <string name="inbound_auth">فعال‌سازی مجوز</string>
     <string name="inbound_auth_sum">کلاینت‌ها باید نام کاربری و رمز عبور زیر را ارسال کنند</string>
+    <string name="inbound_auth_warning">احراز هویت را غیرفعال نکنید: هر کسی می‌تواند از ورودی شما استفاده کند</string>
     <string name="invalid_cidr">CIDR نامعتبر: %s</string>
     <string name="invalid_dns_address">آدرس DNS نامعتبر: %s</string>
     <string name="invalid_duration">مدت نامعتبر: %s</string>

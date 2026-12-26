@@ -155,7 +155,7 @@ object SettingsRegistry {
         "fc00::/7", "fe80::/10", "ff00::/8",
     )
 
-    const val DEFAULT_TUN_IPV4_CIDR = "172.19.0.1/24"
+    const val DEFAULT_TUN_IPV4_CIDR = "192.168.100.1/24"
     const val DEFAULT_TUN_IPV6_CIDR = "fdfe:dcba:9876::1/96"
     const val LOOPBACK_ADDRESS = "127.0.0.1"
     const val LAN_ADDRESS = "::"
@@ -182,8 +182,8 @@ object SettingsRegistry {
     @JvmField val INBOUND_ADDRESS = string("inbound_address", LOOPBACK_ADDRESS, Host, reload = true) { it.isNotBlank() }
     @JvmField val DISABLE_MIXED_INBOUND = bool("disable_mixed_inbound", true, Host, reload = true)
     @JvmField val RANDOM_INBOUND_PORT = bool("random_inbound_port", false, Host, reload = true)
-    @JvmField val INBOUND_AUTH = bool("inbound_auth", false, Host, reload = true)
-    @JvmField val INBOUND_USER = string("inbound_user", "", Host, reload = true)
+    @JvmField val INBOUND_AUTH = bool("inbound_auth", true, Host, reload = true)
+    @JvmField val INBOUND_USER = string("inbound_user", "Throne", Host, reload = true)
     @JvmField val INBOUND_PASS = string("inbound_pass", "", Host, reload = true)
     @JvmField val CUSTOM_INBOUND = string("custom_inbound", "{\"inbounds\": []}", Host, reload = true)
 

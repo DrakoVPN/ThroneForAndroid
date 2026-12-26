@@ -52,6 +52,8 @@ class InboundSettingsFragment : SettingsScreenFragment(R.xml.settings_inbound) {
         val appendHttpProxy = pref<SwitchPreference>(SettingsRegistry.APPEND_HTTP_PROXY.key)
         val httpProxyBypass = pref<EditTextPreference>(SettingsRegistry.HTTP_PROXY_BYPASS.key)
         val dnsInPort = pref<EditTextPreference>(SettingsRegistry.CORE_DNS_IN_PORT.key)
+        val mixedWarning = pref<Preference>(KEY_MIXED_INBOUND_WARNING)
+        val authWarning = pref<Preference>(KEY_AUTH_WARNING)
 
         // The four local listeners need distinct ports; the Clash and sing-box API ports are on the Core screen.
         gateText(port.key, SettingChecks.listenPort(SettingsRegistry.Listener.MIXED), invalid = R.string.invalid_port, valid = SettingValidators::isPort)
@@ -90,6 +92,7 @@ class InboundSettingsFragment : SettingsScreenFragment(R.xml.settings_inbound) {
 
         fun updateMixedState(disabled: Boolean) {
             mixedDisabled = disabled
+            mixedWarning.isVisible = !disabled
             for (p in listOf(port, randomPort, allowLan, auth, user, pass)) p.isEnabled = !disabled
             if (disabled) {
                 port.summaryProvider = null
@@ -102,6 +105,7 @@ class InboundSettingsFragment : SettingsScreenFragment(R.xml.settings_inbound) {
             updateHttpProxyState()
         }
         updateMixedState(mixedDisabled)
+        authWarning.isVisible = !auth.isChecked
         val disableMixed = pref<SwitchPreference>(SettingsRegistry.DISABLE_MIXED_INBOUND.key)
         disableMixed.setOnPreferenceChangeListener { _, newValue ->
             val disabled = newValue as Boolean
@@ -121,6 +125,7 @@ class InboundSettingsFragment : SettingsScreenFragment(R.xml.settings_inbound) {
         auth.setOnPreferenceChangeListener { _, newValue ->
             user.isEnabled = newValue as Boolean
             pass.isEnabled = newValue
+            authWarning.isVisible = !(newValue as Boolean)
             updateHttpProxyState(authOn = newValue)
             true
         }
@@ -141,6 +146,8 @@ class InboundSettingsFragment : SettingsScreenFragment(R.xml.settings_inbound) {
 
     private companion object {
         const val KEY_ALLOW_LAN = "inboundAllowLan"
+        const val KEY_MIXED_INBOUND_WARNING = "mixedInboundWarning"
+        const val KEY_AUTH_WARNING = "inboundAuthWarning"
     }
 }
 

@@ -111,14 +111,31 @@ fun Project.setupCommon() {
 
 /**
  * Release signing from the environment (CI secrets): SIGNING_KEYSTORE_B64 (base64 keystore), SIGNING_STORE_PASSWORD,
- * SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD (defaults to the store password). Without them release builds stay unsigned;
- * debug builds always use the SDK debug key.
+ * SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD (defaults to the store password). Without them, a local release key is used
+ * when arrow-release.jks and arrow-release.pass exist in the project root (both git-ignored); otherwise release builds
+ * stay unsigned. Debug builds always use the SDK debug key.
  */
 fun Project.setupAppCommon() {
     setupCommon()
 
     val keystoreB64 = System.getenv("SIGNING_KEYSTORE_B64")?.trim()
-    if (keystoreB64.isNullOrEmpty()) return
+    if (keystoreB64.isNullOrEmpty()) {
+        val localKeystore = rootProject.file("arrow-release.jks")
+        val localPassword = rootProject.file("arrow-release.pass")
+        if (!localKeystore.isFile || !localPassword.isFile) return
+        val storePass = localPassword.readText().trim()
+        if (storePass.isEmpty()) return
+        android.apply {
+            val release = signingConfigs.create("release").apply {
+                storeFile = localKeystore
+                storePassword = storePass
+                keyAlias = (findProperty("arrow.release.alias") as String?)?.takeIf { it.isNotBlank() } ?: "arrow"
+                keyPassword = storePass
+            }
+            buildTypes.getByName("release").signingConfig = release
+        }
+        return
+    }
     fun requireEnv(name: String) = System.getenv(name)?.takeIf { it.isNotEmpty() }
         ?: throw GradleException("SIGNING_KEYSTORE_B64 is set but $name is missing")
     val storePass = requireEnv("SIGNING_STORE_PASSWORD")

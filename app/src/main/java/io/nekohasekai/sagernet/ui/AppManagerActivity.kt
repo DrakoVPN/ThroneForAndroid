@@ -7,6 +7,7 @@ import android.view.View
 import androidx.core.view.isVisible
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.DataStore
+import io.nekohasekai.sagernet.database.SettingsRegistry
 import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.ktx.confirmAction
 import io.nekohasekai.sagernet.ktx.needReload
@@ -14,7 +15,6 @@ import io.nekohasekai.sagernet.outbound.config.GeneratorSettings
 import io.nekohasekai.sagernet.ui.settings.InboundSettingsFragment
 import io.nekohasekai.sagernet.ui.settings.SettingsScreenActivity
 import moe.matsuri.nb4a.utils.NGUtil
-import java.util.UUID
 
 /** Apps VPN mode; every change is stored at once. */
 class AppManagerActivity :
@@ -115,8 +115,8 @@ class AppManagerActivity :
     }
 
     private fun setPortPassword() {
-        if (DataStore.inboundUser.isEmpty()) DataStore.inboundUser = "throne"
-        if (DataStore.inboundPass.isEmpty()) DataStore.inboundPass = UUID.randomUUID().toString().replace("-", "").take(16)
+        if (DataStore.inboundUser.isEmpty()) DataStore.inboundUser = SettingsRegistry.INBOUND_USER.default
+        DataStore.ensureInboundPass()
         DataStore.inboundAuth = true
         needReload()
         offered = state()

@@ -19,6 +19,7 @@
     <string name="port_proxy">代理端口</string>
     <string name="disable_mixed_inbound">禁用混合入站</string>
     <string name="disable_mixed_inbound_sum">纯 TUN 入站，不在本地监听代理端口</string>
+    <string name="mixed_inbound_warning">工作资料中的应用将能看到您的入站。请谨慎使用。</string>
     <string name="mixed_inbound_disabled">已禁用</string>
     <string name="disable_mixed_inbound_proxy_toast">禁用只在VPN模式有效，当前监听端口：%1$d</string>
     <string name="allow_access">允许来自局域网的连接</string>
@@ -866,6 +867,7 @@
     <string name="hysteria_server_ports">端口跳跃范围</string>
     <string name="inbound_auth">启用授权</string>
     <string name="inbound_auth_sum">客户端必须发送下方的用户名与密码</string>
+    <string name="inbound_auth_warning">请勿禁用授权：任何人都能使用您的入站</string>
     <string name="invalid_cidr">不是有效 CIDR：%s</string>
     <string name="invalid_dns_address">不是有效 DNS 地址：%s</string>
     <string name="invalid_duration">不是有效时长：%s</string>

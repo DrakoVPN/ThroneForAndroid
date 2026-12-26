@@ -28,6 +28,7 @@ import io.nekohasekai.sagernet.bg.VpnAuthRuntime
 import io.nekohasekai.sagernet.bg.autoselector.AutoSelectorRuntime
 import io.nekohasekai.sagernet.bg.root.RootExtras
 import io.nekohasekai.sagernet.database.DataStore
+import io.nekohasekai.sagernet.database.RouteManager
 import io.nekohasekai.sagernet.database.SettingsMapper
 import io.nekohasekai.sagernet.group.RemoteRouteUpdater
 import io.nekohasekai.sagernet.group.SubscriptionScheduler
@@ -105,6 +106,8 @@ class SagerNet : Application(),
         }
 
         if (isMainProcess) {
+            DataStore.ensureInboundPass()
+            RouteManager.ensureDefault()
             // Before MainActivity binds the mode's service: a disabled VpnService outlives a restore or a data clear.
             RootExtras.syncVpnServiceComponent(this)
             Theme.apply(this)

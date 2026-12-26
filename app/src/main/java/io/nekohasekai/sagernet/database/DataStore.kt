@@ -157,7 +157,13 @@ object DataStore {
     var randomInboundPort by SettingsRegistry.RANDOM_INBOUND_PORT
     var inboundAuth by SettingsRegistry.INBOUND_AUTH
     var inboundUser by SettingsRegistry.INBOUND_USER
-    var inboundPass by SettingsRegistry.INBOUND_PASS
+
+    /** inbound_pass; an empty one is replaced by a random 16-character one and saved. */
+    var inboundPass: String
+        get() = SettingsRegistry.INBOUND_PASS.read(configurationStore).ifEmpty {
+            generateInboundPassword().also { inboundPass = it }
+        }
+        set(value) = SettingsRegistry.INBOUND_PASS.write(configurationStore, value)
     var customInbound by SettingsRegistry.CUSTOM_INBOUND
 
     /** disable_mixed_inbound only applies in VPN mode: the proxy-only and Root service modes need the mixed inbound. */
@@ -168,11 +174,20 @@ object DataStore {
     val allowLanAccess: Boolean
         get() = !SettingsRegistry.isLoopbackAddress(inboundAddress)
 
-    /** Stores the per-user ports the inbound screen's preferences read by key, which would show the plain default. */
+    fun generateInboundPassword(): String = UUID.randomUUID().toString().replace("-", "").take(16)
+
+    fun ensureInboundPass() {
+        if (SettingsRegistry.INBOUND_PASS.read(configurationStore).isEmpty()) {
+            SettingsRegistry.INBOUND_PASS.write(configurationStore, generateInboundPassword())
+        }
+    }
+
+    /** Stores the per-user ports and the random password the inbound screen's preferences read by key. */
     fun initGlobal() {
         for (setting in listOf(SettingsRegistry.INBOUND_SOCKS_PORT, SettingsRegistry.CORE_DNS_IN_PORT)) {
             if (!configurationStore.contains(setting.key)) setting.write(configurationStore, userPort(setting))
         }
+        ensureInboundPass()
     }
 
     // tun
