@@ -36,7 +36,7 @@ sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;35.0.1' 'ndk;29.
 
 ### 2. Собрать ядро и схему sing-box
 
-Используйте ревизию `THRONE_CORE_REF` из `nb4a.properties`: Android-клиент зависит от API именно этой версии. При изменении ревизии повторите этот раздел.
+Используйте ревизию `THRONE_CORE_REF` из `nb4a.properties`: Android-клиент зависит от API именно этой версии. При изменении ревизии повторите этот раздел. Скрипт `buildScript/strip_core_tags.sh` убирает из тегов ядра вырезанные в форке протоколы (`openvpn`, `openconnect`, `ikev2`, `sstp`, `naive`).
 
 ```bash
 set -eo pipefail
@@ -53,6 +53,7 @@ go install github.com/sagernet/gomobile/cmd/gomobile@v0.1.13 \
 git init -q "$CORE_DIR"
 git -C "$CORE_DIR" fetch --depth 1 https://github.com/throneproj/Throne.git "$REF"
 git -C "$CORE_DIR" checkout --detach FETCH_HEAD
+bash "$ROOT/buildScript/strip_core_tags.sh" "$CORE_DIR"
 mkdir -p app/libs app/src/main/assets/schema
 (
     cd "$CORE_DIR"
@@ -69,24 +70,22 @@ test -s app/src/main/assets/schema/sing-box.json
 
 После успешной сборки временный каталог `$CORE_DIR` с исходниками ядра можно удалить. Готовые файлы остаются в `app/`.
 
-### 3. Загрузить профили маршрутизации, правила и панель sing-box
+### 3. Загрузить профили маршрутизации и правила
 
 ```bash
 set -eo pipefail
 ASSETS=app/src/main/assets
-mkdir -p "$ASSETS/routeprofiles/profile" "$ASSETS/sb-dashboard"
+mkdir -p "$ASSETS/routeprofiles/profile"
 
 curl -fsSL --retry 3 -o "$ASSETS/routeprofiles/srslist.h" \
     https://raw.githubusercontent.com/throneproj/routeprofiles/rule-set/srslist.h
 curl -fsSL --retry 3 https://codeload.github.com/throneproj/routeprofiles/tar.gz/refs/heads/profile \
     | tar -xz --strip-components=1 -C "$ASSETS/routeprofiles/profile"
 bash buildScript/fetch_rulesets.sh "$ASSETS/rule-sets" "$ASSETS/routeprofiles/srslist.h"
-
-curl -fsSL --retry 3 https://codeload.github.com/SagerNet/sing-box-dashboard/tar.gz/refs/heads/gh-pages \
-    | tar -xz --strip-components=1 -C "$ASSETS/sb-dashboard"
-test -s "$ASSETS/sb-dashboard/index.html"
-python3 buildScript/dashboard_css.py "$ASSETS/sb-dashboard"
+test -s "$ASSETS/routeprofiles/srslist.h"
 ```
+
+Панель sing-box в эту сборку не входит и при сборке не загружается.
 
 ### 4. Собрать, проверить и установить APK
 

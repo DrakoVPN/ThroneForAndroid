@@ -1,34 +1,45 @@
 <div align="center">
 
-<img src=".github/images/logo.png" width="128" alt="Throne logo">
+<img src=".github/images/logo.png" width="128" alt="Логотип Throne">
 
 # Throne for Android
 
-**Android proxy client, powered by [sing-box](https://github.com/SagerNet/sing-box)**
+**Android-клиент прокси на основе [sing-box](https://github.com/SagerNet/sing-box)**
 
 [![Release](https://img.shields.io/github/v/release/throneproj/ThroneForAndroid?style=flat-square&label=release&color=2F80ED)](https://github.com/throneproj/ThroneForAndroid/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/throneproj/ThroneForAndroid/total?style=flat-square&logo=github&label=downloads)](https://github.com/throneproj/ThroneForAndroid/releases)
 [![Stars](https://img.shields.io/github/stars/throneproj/ThroneForAndroid?style=flat-square&logo=github&label=stars)](https://github.com/throneproj/ThroneForAndroid/stargazers)
 [![License](https://img.shields.io/github/license/throneproj/ThroneForAndroid?style=flat-square&color=6E7781)](LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@ThroneProj-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ThroneProj)
-[![Sponsor](https://img.shields.io/badge/Sponsor-Throne-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#supporting-throne)
+[![Sponsor](https://img.shields.io/badge/Sponsor-Throne-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#поддержка-throne)
 
 </div>
 
-Throne for Android manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a VPN or as a proxy-only service. It shares [Throne](https://github.com/throneproj/Throne) desktop's core and data model, so profiles, share links, route profiles and `.thrbackup` backups move freely between the two. See the [documentation](https://throneproj.github.io) for guides.
+Throne for Android управляет профилями прокси и подписками, маршрутизирует трафик с помощью профилей маршрутизации на основе правил и работает как VPN или как сервис только с прокси. Он использует ядро и модель данных десктопного [Throne](https://github.com/throneproj/Throne), поэтому профили, share-ссылки, профили маршрутизации и резервные копии `.thrbackup` свободно переносятся между ними. Инструкции и руководства — в [документации](https://throneproj.github.io).
+
+## Возможности форка
+
+Этот форк добавляет:
+
+- **Безопасные дефолты**. Стандартный routing profile - «Bypass Russia», SOCKS inbound отключён. Routing профиль подписки теперь используется по умолчанию.
+- **Улучшения в UI**. Теперь выглядит более похожим на NekoBox. Улучшена карточка подписки.
+- **Вкладка «Антивирус»** со сканированием установленных приложений по встроенному списку (`app/src/main/assets/blacklist_apps.json`), сгруппированному по разработчикам. Категории: **Максимальная опасность** (мессенджер MAX), **Красный** (сервисы из белого списка), **Жёлтый** (прочие нежелательные) и **Зелёный** (под вопросом). Приложения можно удалять по одному или пакетно, а список — обновлять с GitHub или пересобирать со страниц разработчиков RuStore командой `python3 tools/fetch_rustore.py`.
+- **Автоматические исключения для приложений:** пакеты из чёрного списка всегда исключаются из VPN. Если режим Apps VPN выключен, приложение переключается в режим исключений и добавляет их; в режиме «только выбранные» они убираются из выбранных приложений.
+- **Предупреждение при запуске:** при открытии приложения из лаунчера показывается предупреждение, если установлены MAX или Яндекс Браузер.
+- **Обновлённые значения по умолчанию и защита:** MTU 1500, geo-данные XTLS по умолчанию, автообновление подписок каждые 1440 минут, поддержка комментариев в списке проксируемых приложений и подтверждение перед отключением защиты исключённых приложений.
 
 <p align="center">
-  <img width="300" alt="Throne for Android main screen" src=".github/images/screenshot.png" />
+  <img width="300" alt="Главный экран Throne for Android" src=".github/images/screenshot.png" />
 </p>
 
-## Installation
+## Установка
 
-APKs for arm64-v8a, armeabi-v7a and x86_64 are on [GitHub Releases](https://github.com/throneproj/ThroneForAndroid/releases), with a `SHA256SUMS` file to verify them. Throne runs on Android 7.0 (API 24) or newer, including Android TV.
+APK для arm64-v8a, armeabi-v7a и x86_64 доступны в [GitHub Releases](https://github.com/throneproj/ThroneForAndroid/releases) вместе с файлом `SHA256SUMS` для проверки. Throne работает на Android 7.0 (API 24) и новее, включая Android TV.
 
-### Upgrading from 1.x
-Releases from v2.0.0 on are signed with a new key, so Android refuses to install them over a 1.x release (signature conflict). Uninstall the old release first, then import your subscriptions and profiles again: old local configurations are not migrated.
+### Обновление с 1.x
+Начиная с v2.0.0 релизы подписаны новым ключом, поэтому Android не установит их поверх версии 1.x (конфликт подписей). Сначала удалите старый релиз, затем заново импортируйте подписки и профили: старые локальные конфигурации не переносятся.
 
-## Supported protocols
+## Поддерживаемые протоколы
 
 - SOCKS
 - HTTP(S)
@@ -42,7 +53,6 @@ Releases from v2.0.0 on are signed with a new key, so Android refuses to install
 - AnyTLS
 - Mieru
 - Snell
-- NaïveProxy
 - TrustTunnel
 - ShadowTLS
 - Wireguard
@@ -52,34 +62,32 @@ Releases from v2.0.0 on are signed with a new key, so Android refuses to install
 - DNSTT / VayDNS
 - MasterDNS
 - Xray VLESS (XHTTP/XDrive)
-- OpenVPN/OpenConnect
-- IKEv2
-- SSTP
-- Custom Outbound (Both Sing-box and Xray)
-- Custom Config (Both Sing-box and Xray)
-- Chaining outbounds
+- Custom Outbound (Sing-box и Xray)
+- Custom Config (Sing-box и Xray)
+- Цепочки исходящих подключений
 
-## Subscription Formats
+Некоторые протоколы апстрима (NaïveProxy, OpenVPN/OpenConnect, IKEv2, SSTP) намеренно скрыты в этой сборке для уменьшения размера APK.
 
-Various formats are supported, including share links, various JSON representation of Sing-box configs, and v2rayN link format as well as limited support for Shadowsocks and Clash formats.
+## Форматы подписок
 
-Deeplinks are also supported, read the [documentation](https://throneproj.github.io/advanced/deeplinks/) for more information.
+Поддерживаются различные форматы, включая share-ссылки, разные JSON-представления конфигов Sing-box и формат ссылок v2rayN, а также ограниченная поддержка форматов Shadowsocks и Clash.
 
-## Supporting Throne
+Также поддерживаются диплинки; подробнее — в [документации](https://throneproj.github.io/advanced/deeplinks/).
 
-If Throne is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei) or with a crypto donation to one of these addresses:
+## Поддержка Throne
 
-| Coin | Network | Address |
+Если Throne вам полезен, вы можете поддержать его разработку через [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei) или пожертвованием криптовалюты на один из адресов:
+
+| Монета | Сеть | Адрес |
 |:--|:--|:--|
 | **USDT** · **TRX** | TRON (TRC20) | `THR2gbWMaTZh8ACk3VYAAyNRVffvdTRikj` |
 | **USDT** · **USDC** | BNB Smart Chain (BEP20) · Ethereum (ERC20) | `0x7c2dF1867f5AaEE807a835fB3c55E4de4507888A` |
 | **XMR** | Monero | `4AYwwN8qMQCSUb3XfwzfrLNPMHfDme6U7CmNtQY4idCF8GtHHLG68VA3iZK867ypuKFr8J7CjXiJ96eFUA2T6aLVRUbgY3A` |
 
-## Credits
+## Благодарности
 
 - [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 - [XTLS/Xray-core](https://github.com/xtls/xray-core)
-- [SagerNet/sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard)
 - [MatsuriDayo/NekoBoxForAndroid](https://github.com/MatsuriDayo/NekoBoxForAndroid)
 - [SagerNet/SagerNet](https://github.com/SagerNet/SagerNet)
 - [shadowsocks/shadowsocks-android](https://github.com/shadowsocks/shadowsocks-android)

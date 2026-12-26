@@ -1,8 +1,8 @@
 name: Build ThroneCore AAR
 description: >-
-  Builds app/libs/ThroneCore.aar and generates app/src/main/assets/schema/sing-box.json (with the Android build tags)
-  from throneproj/Throne at the THRONE_CORE_REF pinned in nb4a.properties. Both are cached on the resolved commit and
-  the core build script.
+  Builds app/libs/ThroneCore.aar and generates app/src/main/assets/schema/sing-box.json (with the Android build tags,
+  excluding protocols removed by this fork) from throneproj/Throne at the THRONE_CORE_REF pinned in nb4a.properties.
+  Both are cached on the resolved commit and the core build script.
 runs:
   using: composite
   steps:
@@ -18,11 +18,12 @@ runs:
         git -C "$THRONE_DIR" remote add origin https://github.com/throneproj/Throne
         git -C "$THRONE_DIR" fetch -q --depth 1 origin "$REF"
         git -C "$THRONE_DIR" checkout -q --detach FETCH_HEAD
+        bash "$GITHUB_WORKSPACE/buildScript/strip_core_tags.sh" "$THRONE_DIR"
         {
           echo "THRONE_CORE_REF=$REF"
           echo "THRONE_DIR=$THRONE_DIR"
           echo "THRONE_CORE_SHA=$(git -C "$THRONE_DIR" rev-parse HEAD)"
-          echo "THRONE_CORE_SCRIPT_SHA=$(sha256sum "$THRONE_DIR/script/build_android.sh" | cut -d' ' -f1)"
+          echo "THRONE_CORE_SCRIPT_SHA=$(cat "$THRONE_DIR/script/build_android.sh" "$THRONE_DIR/script/go_core.sh" | sha256sum | cut -d' ' -f1)"
         } >> "$GITHUB_ENV"
     - name: ThroneCore cache
       id: cache
@@ -82,6 +83,10 @@ runs:
         set -euo pipefail
         source ../script/go_core.sh
         test -n "$CORE_ANDROID_TAGS"
+        if echo "$CORE_ANDROID_TAGS" | grep -Eq 'with_(openvpn|openconnect|ikev2|sstp|naive_outbound)'; then
+          echo "::error::removed protocol tags are still present in CORE_ANDROID_TAGS"
+          exit 1
+        fi
         OUT="$GITHUB_WORKSPACE/app/src/main/assets/schema/sing-box.json"
         mkdir -p "$(dirname "$OUT")"
         CGO_ENABLED=0 go run -trimpath -ldflags=-checklinkname=0 -tags "$CORE_ANDROID_TAGS,with_purego" ./cmd/schemagen -o "$OUT"
