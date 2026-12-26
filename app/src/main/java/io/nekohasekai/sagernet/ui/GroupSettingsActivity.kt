@@ -293,7 +293,7 @@ class GroupSettingsActivity : EditorActivity(R.layout.layout_config_settings), O
         // A route the menu does not offer, as a raw one, shows as Default and is kept while the row stays.
         store.putString(KEY_ROUTE, group.routeId.toString().takeIf { id -> routeChoices.any { it.first == id } } ?: "-1")
         store.putBoolean(KEY_SKIP_AUTO_UPDATE, group.skipAutoUpdate)
-        store.putBoolean(KEY_IMPORT_ROUTE, group.importSubRoute)
+        store.putBoolean(KEY_IMPORT_ROUTE, !group.isSubscription || group.importSubRoute)
         store.putBoolean(KEY_HIDE_CARD, group.subOptions.hideCard)
         val options = group.subOptions
         store.putString(KEY_USER_AGENT, options.userAgent)
@@ -423,7 +423,7 @@ class GroupSettingsActivity : EditorActivity(R.layout.layout_config_settings), O
                 if (frontChanged) group.frontProxyId = proxyId(KEY_FRONT)
                 if (landingChanged) group.landingProxyId = proxyId(KEY_LANDING)
                 if (changed(KEY_ROUTE)) group.routeId = store.getString(KEY_ROUTE)?.toLongOrNull()?.takeIf { it > 0 } ?: -1L
-                group.importSubRoute = newUrl.isNotEmpty() && store.getBoolean(KEY_IMPORT_ROUTE, false)
+                group.importSubRoute = newUrl.isNotEmpty() && store.getBoolean(KEY_IMPORT_ROUTE, true)
             }
             val group = if (editingId > 0) GroupRepo.edit(editingId, change) ?: return@withContext else ProxyGroup().also(change)
             // dialog_edit_group.cpp: the running profile of this group now resolves to another routing profile.

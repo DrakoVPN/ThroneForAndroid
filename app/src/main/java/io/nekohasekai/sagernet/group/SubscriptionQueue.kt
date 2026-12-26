@@ -206,6 +206,7 @@ object SubscriptionQueue {
                     ProxyGroup(
                         name = name.trim().ifEmpty { runCatching { Uri.parse(content).host }.getOrNull().orEmpty() },
                         url = content,
+                        importSubRoute = true,
                         skipAutoUpdate = !autoUpdate,
                     )
                 )

@@ -68,6 +68,17 @@
                 android:textColor="?android:attr/textColorSecondary" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/profiles_empty_paste"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/profiles_paste"
+                android:textColor="?whiteOrTextPrimary"
+                android:visibility="gone"
+                app:icon="@drawable/ic_baseline_content_paste_24"
+                app:iconTint="?whiteOrTextPrimary" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/profiles_empty_update"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

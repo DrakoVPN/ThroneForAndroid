@@ -755,7 +755,6 @@
     <string name="fragment_sleep">休眠（最小-最大，毫秒）</string>
     <string name="group_archived">归档</string>
     <string name="group_default_name">默认</string>
-    <string name="grp_add_profiles_to_group">向此分组添加配置</string>
     <string name="grp_add_subscription">添加订阅</string>
     <string name="grp_add_subscription_prompt">添加此订阅？\n\n名称：%1$s\nURL：%2$s</string>
     <string name="grp_advanced">高级</string>
@@ -772,16 +771,15 @@
     <string name="grp_copied">已复制</string>
     <string name="grp_copy_deep_links">复制配置分享链接（深度链接）</string>
     <string name="grp_copy_links">复制配置分享链接</string>
-    <string name="grp_create_subscription_group">创建新订阅分组</string>
     <string name="grp_device_model">设备型号</string>
     <string name="grp_edit_group">编辑分组</string>
     <string name="grp_file_cannot_open">%1$s：无法打开</string>
     <string name="grp_file_not_readable">%1$s：不是可读的配置文件</string>
     <string name="grp_file_too_large">%1$s：超过 50 MB，已跳过</string>
     <string name="grp_front_proxy">前置代理</string>
-    <string name="grp_how_to_update">%1$s\n如何更新？</string>
+    <string name="grp_import_subscription">导入订阅</string>
+    <string name="grp_import_subscription_prompt">%1$s\n\n将此订阅添加到新分组吗？</string>
     <string name="grp_hwid">HWID</string>
-    <string name="grp_import_http_proxy">导入 HTTP 代理配置</string>
     <string name="grp_keep_default_state">保持默认（%1$s）</string>
     <string name="grp_keep_working">保留可用配置</string>
     <string name="grp_keep_working_tip">当订阅不再列出上次测试成功的配置时，仍保留它们。</string>
@@ -839,7 +837,6 @@
     <string name="grp_update_all_confirm">更新全部订阅？</string>
     <string name="grp_update_subscription">更新订阅</string>
     <string name="grp_url">URL</string>
-    <string name="grp_url_detected">已检测到 URL</string>
     <string name="grp_url_test">运行 URL 测试</string>
     <string name="grp_url_test_only">仅在开启「运行 URL 测试」时</string>
     <string name="grp_url_test_tip">更新完成后测试分组的配置，排在已在运行的测试之后。</string>
@@ -1012,6 +1009,8 @@
     <string name="profile_row_upload">上传 %s</string>
     <string name="qr_too_large">内容过长，无法放入一个二维码。</string>
     <string name="profiles_delete_failed">无法删除这些配置。</string>
+    <string name="profiles_first_subscription">添加你的第一个订阅</string>
+    <string name="profiles_first_subscription_hint">复制订阅链接，然后点按「粘贴」。</string>
     <string name="profiles_empty">此分组中没有配置</string>
     <string name="profiles_empty_hint">使用工具栏的「添加配置」按钮从剪贴板、文件或二维码导入，或新建配置。已复制的订阅 URL 也可作为订阅添加。</string>
     <string name="profiles_empty_subscription">此订阅中还没有配置</string>
@@ -1910,8 +1909,6 @@
     <string name="subinfo_no_app">没有可打开 %s 的应用</string>
     <string name="subinfo_details">订阅详情</string>
     <string name="subinfo_details_new">订阅详情，有新公告</string>
-    <string name="subinfo_hide">隐藏卡片</string>
-    <string name="subinfo_hide_tip">隐藏此卡片；可在分组设置中重新显示</string>
     <string name="subinfo_label_provider">服务商</string>
     <string name="subinfo_label_traffic">流量</string>
     <string name="subinfo_traffic_used">已用 %1$s / %2$s（%3$d%%）</string>

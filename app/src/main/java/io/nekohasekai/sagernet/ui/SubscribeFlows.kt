@@ -6,7 +6,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.GroupRepo
 import io.nekohasekai.sagernet.databinding.LayoutRouteRemotePromptBinding
-import io.nekohasekai.sagernet.databinding.LayoutSubscribeChoiceBinding
 import io.nekohasekai.sagernet.group.SubscriptionClient
 import io.nekohasekai.sagernet.group.SubscriptionClient.ImportFile
 import io.nekohasekai.sagernet.ktx.Logs
@@ -98,7 +97,7 @@ object SubscribeFlows {
         // A rotation while a cloud file was read has replaced the window.
         val window = listOf(activity, MessageStore.getCurrentActivity()).firstOrNull { it?.isDestroyed == false }
         val documents = payloads.filter { payload ->
-            val prompt = promptFor(payload.text, gid)
+            val prompt = promptFor(payload.text)
             if (window != null) prompt?.invoke(window)
             prompt == null
         }
@@ -108,7 +107,7 @@ object SubscribeFlows {
     // ------------------------------------------------------------------------------------------------ flows
 
     /** import_or_handle_deeplink: how to ask about a lone subscription, route or web link; null for what is imported as text. */
-    private fun promptFor(text: String, gid: Long): ((MainActivity) -> Unit)? {
+    private fun promptFor(text: String): ((MainActivity) -> Unit)? {
         // A mail breaks a long routing link over several lines.
         val brokenRouteLink = RouteImports.isRouteLink(text) && text.indexOf("://") == text.lastIndexOf("://")
         if (text.contains('\n') && !brokenRouteLink) return null
@@ -117,7 +116,7 @@ object SubscribeFlows {
         val command = Uri.parse(text).host.orEmpty()
         return when {
             !wrapped.none -> { window -> addWrapped(window, wrapped) }
-            text.startsWith("http://") || text.startsWith("https://") -> { window -> chooseUrlImport(window, text, gid) }
+            text.startsWith("http://") || text.startsWith("https://") -> { window -> confirmSubscription(window, text) }
             RouteImports.isRouteLink(text) -> { window -> window.importRouteLink(text) }
             !text.startsWith("throne://") || command.equals("add", ignoreCase = true) -> null
             else -> { window ->
@@ -128,27 +127,15 @@ object SubscribeFlows {
         }
     }
 
-    /** import_text: "url detected" → ImportUrl into the group / SubscribeUrl / the URL as an HTTP proxy link. */
-    private fun chooseUrlImport(activity: MainActivity, url: String, gid: Long) {
-        val binding = LayoutSubscribeChoiceBinding.inflate(activity.layoutInflater)
-        binding.message.text = activity.getString(R.string.grp_how_to_update, url)
-        val dialog = MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.grp_url_detected)
-            .setView(binding.root)
+    private fun confirmSubscription(activity: MainActivity, url: String) {
+        MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.grp_import_subscription)
+            .setMessage(activity.getString(R.string.grp_import_subscription_prompt, url))
             .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                subscribe(activity, url, hostOf(url), autoUpdate = true)
+            }
             .show()
-        binding.addProfiles.setOnClickListener {
-            dialog.dismiss()
-            SubscriptionClient.importUrl(url, gid)
-        }
-        binding.newGroup.setOnClickListener {
-            dialog.dismiss()
-            subscribe(activity, url, hostOf(url), true)
-        }
-        binding.httpProxy.setOnClickListener {
-            dialog.dismiss()
-            SubscriptionClient.importFiles(listOf(ImportFile(url)), gid)
-        }
     }
 
     /** SubscribeUrl, then SubscriptionNewGroup(gid): the new group is focused on creation, not when its download ends. */

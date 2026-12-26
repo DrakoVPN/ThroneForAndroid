@@ -760,7 +760,6 @@
     <string name="fragment_sleep">خواب (حداقل-حداکثر، ms)</string>
     <string name="group_archived">بایگانی</string>
     <string name="group_default_name">پیش‌فرض</string>
-    <string name="grp_add_profiles_to_group">افزودن پروفایل‌ها به این گروه</string>
     <string name="grp_add_subscription">افزودن اشتراک</string>
     <string name="grp_add_subscription_prompt">این اشتراک اضافه شود؟\n\nنام: %1$s\nURL: %2$s</string>
     <string name="grp_advanced">پیشرفته</string>
@@ -777,16 +776,15 @@
     <string name="grp_copied">کپی شد</string>
     <string name="grp_copy_deep_links">کپی پیوندهای اشتراک‌گذاری پروفایل (پیوندهای عمیق)</string>
     <string name="grp_copy_links">کپی پیوندهای اشتراک‌گذاری پروفایل</string>
-    <string name="grp_create_subscription_group">ایجاد گروه اشتراک جدید</string>
     <string name="grp_device_model">مدل دستگاه</string>
     <string name="grp_edit_group">ویرایش گروه</string>
     <string name="grp_file_cannot_open">%1$s: باز نمی‌شود</string>
     <string name="grp_file_not_readable">%1$s: یک فایل پیکربندی قابل خواندن نیست</string>
     <string name="grp_file_too_large">%1$s: بزرگ‌تر از ۵۰ مگابایت، رد شد</string>
     <string name="grp_front_proxy">پراکسی جلویی</string>
-    <string name="grp_how_to_update">%1$s\nچگونه به‌روزرسانی شود؟</string>
+    <string name="grp_import_subscription">درون‌ریزی اشتراک</string>
+    <string name="grp_import_subscription_prompt">%1$s\n\nاین اشتراک به گروه جدیدی اضافه شود؟</string>
     <string name="grp_hwid">شناسه سخت‌افزار</string>
-    <string name="grp_import_http_proxy">درون‌ریزی پروفایل پراکسی HTTP</string>
     <string name="grp_keep_default_state">حفظ پیش‌فرض (%1$s)</string>
     <string name="grp_keep_working">نگه‌داشتن پروفایل‌های کارکردی</string>
     <string name="grp_keep_working_tip">پروفایل‌هایی که آخرین آزمایش‌شان موفق بوده هنگامی که اشتراک دیگر آن‌ها را فهرست نمی‌کند نگه داشته می‌شوند.</string>
@@ -844,7 +842,6 @@
     <string name="grp_update_all_confirm">همه اشتراک‌ها به‌روزرسانی شوند؟</string>
     <string name="grp_update_subscription">به‌روزرسانی اشتراک</string>
     <string name="grp_url">URL</string>
-    <string name="grp_url_detected">URL شناسایی شد</string>
     <string name="grp_url_test">اجرای آزمایش URL</string>
     <string name="grp_url_test_only">فقط در حالی که «اجرای آزمایش URL» روشن است</string>
     <string name="grp_url_test_tip">پس از پایان به‌روزرسانی، پروفایل‌های گروه را یک‌بار آزمایش می‌کند، پس از هر آزمایش در حال اجرای دیگر.</string>
@@ -1015,6 +1012,8 @@
     <string name="profile_row_upload">بارگذاری %s</string>
     <string name="qr_too_large">برای یک کد QR خیلی طولانی است.</string>
     <string name="profiles_delete_failed">حذف پروفایل‌ها ممکن نشد.</string>
+    <string name="profiles_first_subscription">اولین اشتراک خود را اضافه کنید</string>
+    <string name="profiles_first_subscription_hint">پیوند اشتراک را کپی کنید و روی «جای‌گذاری» بزنید.</string>
     <string name="profiles_empty">پروفایلی در این گروه نیست</string>
     <string name="profiles_empty_hint">از دکمه «افزودن پروفایل» در نوار ابزار برای درون‌ریزی از حافظه، فایل یا کد QR، یا ایجاد استفاده کنید. URL اشتراک کپی‌شده نیز می‌تواند به‌عنوان اشتراک اضافه شود.</string>
     <string name="profiles_empty_subscription">هنوز پروفایلی در این اشتراک نیست</string>
@@ -1940,8 +1939,6 @@
     <string name="subinfo_no_app">هیچ برنامه‌ای نمی‌تواند %s را باز کند</string>
     <string name="subinfo_details">جزئیات اشتراک</string>
     <string name="subinfo_details_new">جزئیات اشتراک، اطلاعیه جدید</string>
-    <string name="subinfo_hide">پنهان کردن کارت</string>
-    <string name="subinfo_hide_tip">پنهان کردن این کارت؛ در تنظیمات گروه می‌توان دوباره نمایشش داد</string>
     <string name="subinfo_label_provider">ارائه‌دهنده</string>
     <string name="subinfo_label_traffic">ترافیک</string>
     <string name="subinfo_traffic_used">%1$s از %2$s مصرف شده (%3$d%%)</string>

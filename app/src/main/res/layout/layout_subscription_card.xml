@@ -17,6 +17,7 @@
     tools:visibility="visible">
 
     <LinearLayout
+        android:id="@+id/sub_card_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -108,18 +109,21 @@
 
             </FrameLayout>
 
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/sub_card_close"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/subinfo_hide"
-                android:padding="11dp"
-                android:scaleType="fitCenter"
-                app:srcCompat="@drawable/ic_navigation_close"
-                app:tint="?android:attr/textColorSecondary" />
-
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/sub_card_announcement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="6dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="?android:attr/textColorSecondary"
+            android:visibility="gone"
+            tools:text="New servers are available."
+            tools:visibility="visible" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/sub_card_quota_bar"

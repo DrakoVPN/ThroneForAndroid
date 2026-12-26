@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Throne</string>
-    <string name="app_name_long" translatable="false">Throne for Android</string>
+    <string name="app_name" translatable="false">Arrow</string>
+    <string name="app_name_long" translatable="false">Arrow for Android</string>
     <string name="app_desc">The universal proxy toolchain for Android, written in Kotlin.</string>
     <string name="project">Project</string>
     <string name="github">Source code</string>
@@ -1206,11 +1206,8 @@
     <string name="grp_not_available">N/A</string>
 
     <!-- Subscribe flows (mainwindow_deeplink) -->
-    <string name="grp_url_detected">URL detected</string>
-    <string name="grp_how_to_update">%1$s\nHow to update?</string>
-    <string name="grp_add_profiles_to_group">Add profiles to this group</string>
-    <string name="grp_create_subscription_group">Create new subscription group</string>
-    <string name="grp_import_http_proxy">Import HTTP proxy profile</string>
+    <string name="grp_import_subscription">Import subscription</string>
+    <string name="grp_import_subscription_prompt">%1$s\n\nAdd this subscription to a new group?</string>
     <string name="grp_add_subscription">Add subscription</string>
     <string name="grp_add_subscription_prompt">Add this subscription?\n\nName: %1$s\nURL: %2$s</string>
     <string name="grp_auto_update">Auto update</string>
@@ -1389,6 +1386,9 @@
     <string name="profile_row_upload">Upload %s</string>
     <string name="profile_row_ip">IP %s</string>
     <string name="profile_row_traffic">Uploaded %1$s, downloaded %2$s</string>
+    <string name="profiles_paste">Paste</string>
+    <string name="profiles_first_subscription">Add your first subscription</string>
+    <string name="profiles_first_subscription_hint">Copy your subscription link and tap Paste.</string>
     <string name="profiles_empty">No profiles in this group</string>
     <string name="profiles_empty_hint">Use the \"Add profile\" button in the toolbar to import from the clipboard, a file or a QR code, or to create one. A copied subscription URL can be added as a subscription too.</string>
     <string name="profiles_empty_subscription">No profiles in this subscription yet</string>
@@ -2094,8 +2094,6 @@
     <string name="subinfo_no_app">No app can open %s</string>
     <string name="subinfo_details">Subscription details</string>
     <string name="subinfo_details_new">Subscription details, new announcement</string>
-    <string name="subinfo_hide">Hide card</string>
-    <string name="subinfo_hide_tip">Hide this card; the group\'s settings can show it again</string>
     <string name="subinfo_label_provider">Provider</string>
     <string name="subinfo_label_traffic">Traffic</string>
     <string name="subinfo_traffic_used">%1$s of %2$s used (%3$d%%)</string>

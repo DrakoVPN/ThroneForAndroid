@@ -270,15 +270,6 @@ internal object SubscriptionRefresh {
         val gid = group.id
         val identity = RequestIdentity.resolve(group)
         val fetched = SubscriptionFetch.fetch(url, group.name, identity)
-        // A new subscription still named after its host takes the server's file name (Remnawave: the user name).
-        if (fetched.error == null && surface == Surface.Report && fetched.fileName.isNotEmpty()) {
-            val host = runCatching { Uri.parse(url).host }.getOrNull().orEmpty()
-            // The user may have renamed it meanwhile.
-            if (group.name == host) GroupRepo.edit(gid) { if (it.name == host) it.name = fetched.fileName }?.let {
-                group.name = it.name
-                GroupRepo.postUpdate(it)
-            }
-        }
         if (fetched.hwid.refused()) {
             hwidRefusal(group, identity.sendHwid, fetched.hwid, fetched.subInfo, surface, notifyErrors)
             return null
@@ -319,6 +310,16 @@ internal object SubscriptionRefresh {
             if (surface != Surface.Log) SubscriptionQueue.report(gid, reportTitle(surface, group.name), probe.text(), probe.actions)
             else if (notifyErrors) SubscriptionQueue.error(gid, message)
             return null
+        }
+        // Replace only an automatic name on the first download, including a retry after a failed import.
+        if (group.subLastUpdate == 0L && current.name == group.name) {
+            val suggested = info.title.trim().ifEmpty { fetched.fileName.trim() }
+            val host = runCatching { Uri.parse(url).host }.getOrNull().orEmpty()
+            if (suggested.isNotEmpty() && (group.name.isBlank() || group.name == host)) {
+                GroupRepo.edit(gid) {
+                    if (it.subLastUpdate == 0L && it.url.trim() == url && it.name == group.name) it.name = suggested
+                }?.let { GroupRepo.postUpdate(it) }
+            }
         }
         val routing = if (current.importSubRoute) SubscriptionRoute.valueOf(fetched.routing, fetched.body) else ""
         return Triple(info, result, routing)

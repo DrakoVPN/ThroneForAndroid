@@ -27,6 +27,7 @@ import io.nekohasekai.sagernet.database.ProxyGroup
 import io.nekohasekai.sagernet.database.SubUserInfo
 import io.nekohasekai.sagernet.group.SubscriptionScheduler
 import io.nekohasekai.sagernet.ktx.getColorAttr
+import io.nekohasekai.sagernet.ktx.shortAnimTime
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -36,10 +37,9 @@ import java.util.Locale
  * info button, the same on every card; the tab already names the group, so the name shows only when there is neither a
  * quota nor an expiry. A tap on the card opens a sheet with everything the provider sent (its title, the announcement,
  * the portal and support links) and the update schedule. It is wanted for a subscription whose last fetch said
- * something, unless the group hid it (SubscriptionOptions.hideCard, set by the × through [onHide]); [ProfilesHeader]
- * shows it, and hides it with the header in a compact height.
+ * something, unless hidden in the group settings. Long announcements open in full in the details sheet.
  */
-internal class SubscriptionInfoCard(val view: View, private val onHide: (ProxyGroup) -> Unit) {
+internal class SubscriptionInfoCard(val view: View) {
 
     companion object {
         private val QUOTA_UNITS = arrayOf("B", "KB", "MB", "GB", "TB", "PB", "EB")
@@ -146,6 +146,7 @@ internal class SubscriptionInfoCard(val view: View, private val onHide: (ProxyGr
     }
 
     private val context: Context = view.context
+    private val content: View = view.findViewById(R.id.sub_card_content)
     private val lead: TextView = view.findViewById(R.id.sub_card_lead)
     private val expiry: View = view.findViewById(R.id.sub_card_expiry)
     private val expiryIcon: ImageView = view.findViewById(R.id.sub_card_expiry_icon)
@@ -153,7 +154,7 @@ internal class SubscriptionInfoCard(val view: View, private val onHide: (ProxyGr
     private val details: View = view.findViewById(R.id.sub_card_details)
     private val detailsIcon: ImageView = view.findViewById(R.id.sub_card_details_icon)
     private val detailsDot: View = view.findViewById(R.id.sub_card_details_dot)
-    private val close: View = view.findViewById(R.id.sub_card_close)
+    private val announcementLabel: TextView = view.findViewById(R.id.sub_card_announcement)
     private val quotaBar: LinearProgressIndicator = view.findViewById(R.id.sub_card_quota_bar)
 
     private val secondary = context.getColorAttr(android.R.attr.textColorSecondary)
@@ -176,14 +177,20 @@ internal class SubscriptionInfoCard(val view: View, private val onHide: (ProxyGr
         quotaBar.trackColor = ColorUtils.setAlphaComponent(context.getColorAttr(android.R.attr.textColorPrimary), 0x1F)
         view.setOnClickListener { showDetails() }
         details.setOnClickListener { showDetails() }
-        TooltipCompat.setTooltipText(close, context.getString(R.string.subinfo_hide_tip))
-        close.setOnClickListener { group?.let(onHide) }
     }
 
     /** [group]: the current tab's, null for none (the picker). Also redraws the time left. */
     fun bind(group: ProxyGroup?) {
+        val wasShown = wanted && view.isVisible
+        val previousId = this.group?.id
         wanted = group != null && group.isSubscription && !group.subOptions.hideCard && render(group, group.subInfo)
         this.group = group.takeIf { wanted }
+        content.animate().cancel()
+        content.alpha = 1F
+        if (wasShown && wanted && group?.id != previousId) {
+            content.alpha = 0F
+            content.animate().alpha(1F).setDuration(shortAnimTime).start()
+        }
     }
 
     /** Closes the details sheet with the view. */
@@ -230,6 +237,8 @@ internal class SubscriptionInfoCard(val view: View, private val onHide: (ProxyGr
         supportUri = linkUri(info.supportUrl, allowTg = true)
 
         val announce = announcement(info)
+        announcementLabel.text = announce
+        announcementLabel.isVisible = announce.isNotEmpty()
         showUnseen(announce.isNotEmpty() && !seen(group.id, announce))
 
         val provider = info.title.trim().let { it.isNotEmpty() && it != name }

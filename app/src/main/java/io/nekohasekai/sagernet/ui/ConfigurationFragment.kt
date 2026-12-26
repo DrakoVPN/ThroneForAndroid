@@ -45,7 +45,6 @@ import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import io.nekohasekai.sagernet.ktx.runOnMainDispatcher
 import io.nekohasekai.sagernet.outbound.config.GroupProxy
 import io.nekohasekai.sagernet.scan.EndpointSources
-import io.nekohasekai.sagernet.ui.profiles.GroupActions
 import io.nekohasekai.sagernet.ui.profiles.GroupListPopup
 import io.nekohasekai.sagernet.ui.profiles.GroupMenu
 import io.nekohasekai.sagernet.ui.profiles.ProfileImports
@@ -142,6 +141,8 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
     val selection = SelectionMode(this)
     val itemMenu = ProfileItemMenu(this)
     private val imports = ProfileImports(this)
+
+    internal fun importClipboard() = imports.importClipboard()
 
     private lateinit var tabLayout: TabLayout
     private lateinit var tabBar: View
@@ -241,7 +242,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         runtimeStatus.applyInsetPadding(horizontal = true)
         // the panel keeps its content above the navigation bar, the stats bar and the FAB itself
         panelContainer.applyInsetMargin(horizontal = true)
-        val card = SubscriptionInfoCard(view.findViewById(R.id.subscription_card)) { GroupActions.hideCard(this, it.id) }
+        val card = SubscriptionInfoCard(view.findViewById(R.id.subscription_card))
         card.view.applyInsetMargin(horizontal = true)
         infoCard = card
         header = ProfilesHeader(
@@ -556,6 +557,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
             groups.forEachIndexed { index, group -> tabLayout.getTabAt(index)?.text = tabLabel(group) }
         }
         val single = groups.size < 2
+        lists.forEach { it.refreshEmptyState() }
         header?.tabsWanted = !single
         toolbar?.elevation = if (single) 0f else dp2px(4).toFloat()
         val index = pagerAdapter.indexOf(targetGroupId).takeIf { it >= 0 } ?: 0

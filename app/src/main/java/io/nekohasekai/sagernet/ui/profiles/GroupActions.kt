@@ -170,13 +170,6 @@ internal object GroupActions {
         }
     }
 
-    /** The subscription card's close button (SubscriptionInfoCard.cpp): hide_card, until the group's settings clear it. */
-    fun hideCard(host: ConfigurationFragment, groupId: Long) {
-        host.launchIo {
-            GroupRepo.edit(groupId) { it.subOptions = it.subOptions.copy(hideCard = true) }?.let { GroupRepo.postUpdate(it) }
-        }
-    }
-
     fun clearTraffic(host: ConfigurationFragment, group: ProxyGroup) {
         host.requireContext().confirmAction(
             host.getString(R.string.confirm_clear_traffic), group.displayName(), R.string.confirm_clear,

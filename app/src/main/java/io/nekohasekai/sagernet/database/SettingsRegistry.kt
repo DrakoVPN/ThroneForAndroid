@@ -12,6 +12,7 @@ import io.nekohasekai.sagernet.outbound.common.xrayXudpProxyUDP443Modes
 import io.nekohasekai.sagernet.outbound.config.ExitThrough
 import io.nekohasekai.sagernet.outbound.link.Hosts
 import io.nekohasekai.sagernet.route.RouteDns
+import io.nekohasekai.sagernet.utils.Theme
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -179,7 +180,7 @@ object SettingsRegistry {
     /** Android adds the per-user offset while unset (DataStore.userPortDefault), as for the dns-in and API ports. */
     @JvmField val INBOUND_SOCKS_PORT = int("inbound_socks_port", 2080, Host, reload = true, valid = SettingValidators::isPort)
     @JvmField val INBOUND_ADDRESS = string("inbound_address", LOOPBACK_ADDRESS, Host, reload = true) { it.isNotBlank() }
-    @JvmField val DISABLE_MIXED_INBOUND = bool("disable_mixed_inbound", false, Host, reload = true)
+    @JvmField val DISABLE_MIXED_INBOUND = bool("disable_mixed_inbound", true, Host, reload = true)
     @JvmField val RANDOM_INBOUND_PORT = bool("random_inbound_port", false, Host, reload = true)
     @JvmField val INBOUND_AUTH = bool("inbound_auth", false, Host, reload = true)
     @JvmField val INBOUND_USER = string("inbound_user", "", Host, reload = true)
@@ -508,7 +509,7 @@ object SettingsRegistry {
     @JvmField val ROOT_HIDE_VPN_SERVICE = bool("rootHideVpnService", false, Phone)
 
     @JvmField val USE_SYSTEM_THEME = bool("useSystemTheme", false, Phone)
-    @JvmField val APP_THEME = int("appTheme", 0, Phone)
+    @JvmField val APP_THEME = int("appTheme", Theme.BLACK, Phone)
     @JvmField val NIGHT_THEME = int("nightTheme", 0, Phone)
     @JvmField val AMOLED_THEME = bool("amoledTheme", false, Phone)
     @JvmField val APP_LANGUAGE = string("appLanguage", "", Phone)

@@ -51,7 +51,7 @@ class ProfileImports(private val host: ConfigurationFragment) {
     }
 
     /** import_or_handle_deeplink: links, documents, deep links and subscription URLs, into the current tab's group. */
-    private fun importClipboard() {
+    internal fun importClipboard() {
         val text = SagerNet.getClipboardText()
         if (text.isBlank()) {
             host.snackbar(R.string.clipboard_empty).show()

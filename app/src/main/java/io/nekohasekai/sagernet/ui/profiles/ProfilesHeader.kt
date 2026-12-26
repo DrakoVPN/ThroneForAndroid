@@ -59,7 +59,7 @@ internal class ProfilesHeader(
         set(value) {
             if (field == value) return
             field = value
-            apply()
+            applyAnimated()
         }
 
     /** The status line shows while it has a text. */
@@ -67,7 +67,7 @@ internal class ProfilesHeader(
         set(value) {
             if (field == value) return
             field = value
-            apply()
+            applyAnimated()
         }
 
     /** The subscription card shows while the current group has one. */
@@ -75,7 +75,7 @@ internal class ProfilesHeader(
         set(value) {
             if (field == value) return
             field = value
-            apply()
+            applyAnimated()
         }
 
     // The pages lay their rows out once at the final size and ride on the pager's animated bounds; a transition inside
@@ -143,6 +143,16 @@ internal class ProfilesHeader(
         hidden = value
         if (root.isLaidOut) {
             // starts at the next frame
+            movingUntil = SystemClock.uptimeMillis() + TOGGLE_MS + 100
+            TransitionManager.beginDelayedTransition(root, transition)
+        }
+        apply()
+    }
+
+    /** A wanted state changed while the header is on screen: the list slides to its new place. */
+    private fun applyAnimated() {
+        if (root.isLaidOut) {
+            // starts at the next frame, the list's layout shift reads as a scroll until then
             movingUntil = SystemClock.uptimeMillis() + TOGGLE_MS + 100
             TransitionManager.beginDelayedTransition(root, transition)
         }
