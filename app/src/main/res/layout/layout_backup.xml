@@ -70,8 +70,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/backup_create"
-                    android:textColor="?whiteOrTextPrimary"
-                    app:cornerRadius="24dp" />
+                    android:textColor="?whiteOrTextPrimary" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -84,8 +83,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/share"
-                        app:cornerRadius="24dp" />
+                        android:text="@string/share" />
 
                     <Space
                         android:layout_width="12dp"
@@ -97,8 +95,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/backup_restore"
-                        app:cornerRadius="24dp" />
+                        android:text="@string/backup_restore" />
 
                 </LinearLayout>
 
@@ -130,24 +127,21 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/backup_to_webdav"
-                    android:textColor="?whiteOrTextPrimary"
-                    app:cornerRadius="24dp" />
+                    android:textColor="?whiteOrTextPrimary" />
 
                 <Button
                     android:id="@+id/restore_from_webdav"
                     style="@style/Widget.SagerNet.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/restore_from_webdav"
-                    app:cornerRadius="24dp" />
+                    android:text="@string/restore_from_webdav" />
 
                 <Button
                     android:id="@+id/webdav_settings"
                     style="@style/Widget.SagerNet.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/webdav_settings"
-                    app:cornerRadius="24dp" />
+                    android:text="@string/webdav_settings" />
 
             </LinearLayout>
 

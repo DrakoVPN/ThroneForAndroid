@@ -42,7 +42,7 @@ object Protocols {
         Protocol("xrayvless", ::XrayVless, R.string.action_vless_xray, filterAs = "vless"),
         same("trojan", ::Trojan, R.string.action_trojan, 4),
         Protocol("mieru", ::Mieru, R.string.action_mieru, 14, listOf("mierus://", "mieru://"), listOf("mieru"), listOf("mieru")),
-        Protocol("naive", ::Naive, R.string.action_naive, 15, listOf("naive+https://", "naive+quic://"), listOf("naive")),
+        Protocol("naive", null, R.string.action_naive, 15, listOf("naive+https://", "naive+quic://"), listOf("naive")),
         Protocol(
             "hysteria", ::Hysteria, R.string.action_hysteria, 5,
             listOf("hysteria://", "hysteria2://", "hy2://", "hysteria2+realm://", "hy2+realm://", "hysteria2+realm+http://", "hy2+realm+http://"),
@@ -62,12 +62,12 @@ object Protocols {
         same("masque", ::Masque, R.string.action_masque, 17),
         Protocol("masque-client", ::MasqueClient, R.string.action_masque_client, 18, singbox = listOf("masque-client")),
         Protocol(
-            "openvpn", ::OpenVpn, R.string.action_openvpn, 21,
+            "openvpn", null, R.string.action_openvpn, 21,
             singbox = listOf("openvpn-client"), clash = listOf("openvpn"), alias = "openvpn-client", vpnEndpoint = true,
         ),
-        Protocol("openconnect", ::OpenConnect, R.string.action_openconnect, 22, singbox = listOf("openconnect"), vpnEndpoint = true),
-        Protocol("ikev2", ::Ikev2, R.string.action_ikev2, 23, singbox = listOf("ikev2-client"), alias = "ikev2-client", vpnEndpoint = true),
-        Protocol("sstp", ::Sstp, R.string.action_sstp, 24, singbox = listOf("sstp-client"), alias = "sstp-client", vpnEndpoint = true),
+        Protocol("openconnect", null, R.string.action_openconnect, 22, singbox = listOf("openconnect"), vpnEndpoint = true),
+        Protocol("ikev2", null, R.string.action_ikev2, 23, singbox = listOf("ikev2-client"), alias = "ikev2-client", vpnEndpoint = true),
+        Protocol("sstp", null, R.string.action_sstp, 24, singbox = listOf("sstp-client"), alias = "sstp-client", vpnEndpoint = true),
         // dnst:// links of the masterdns transport go to masterdns, see ProfileImport.linkBody.
         Protocol(
             "dnstt", ::Dnstt, R.string.action_dnstt, 19,

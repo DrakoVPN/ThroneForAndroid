@@ -91,7 +91,6 @@ object SettingChecks {
         Listener.MIXED -> R.string.cag_mixed_inbound
         Listener.DNS_IN -> R.string.dns_in_port
         Listener.CLASH_API -> R.string.cag_clash_api
-        Listener.BOX_API -> R.string.cag_api_dashboard
     }
 
     /** Why [text] as the port of [own] collides with another listener; only while [own] itself listens. */

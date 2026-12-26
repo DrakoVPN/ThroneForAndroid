@@ -570,7 +570,6 @@ object SettingsRegistry {
         MIXED("inbound_socks_port"),
         DNS_IN("core_dns_in_port"),
         CLASH_API("core_box_clash_api"),
-        BOX_API("core_box_api_port"),
     }
 
     /** [listener] would listen on [port], which [holder] uses; [reenabled] when it comes back on at the port it kept. */
@@ -591,7 +590,6 @@ object SettingsRegistry {
             }
             Listener.DNS_IN -> userPort(CORE_DNS_IN_PORT).takeIf { it > 0 }
             Listener.CLASH_API -> value(CORE_BOX_CLASH_API).takeIf { it > 0 }
-            Listener.BOX_API -> userPort(CORE_BOX_API_PORT).takeIf { it > 0 }
         }
     }
 

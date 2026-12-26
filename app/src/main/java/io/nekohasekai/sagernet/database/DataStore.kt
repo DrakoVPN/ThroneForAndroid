@@ -397,11 +397,6 @@ object DataStore {
         }
         set(value) = SettingsRegistry.CORE_BOX_API_SECRET.write(configurationStore, value)
 
-    /** core_box_api_port; a missing row means 9091 plus the Android user index. */
-    var coreBoxApiPort: Int
-        get() = userPort(SettingsRegistry.CORE_BOX_API_PORT)
-        set(value) = SettingsRegistry.CORE_BOX_API_PORT.write(configurationStore, value)
-
     /** core_dns_in_port; a missing row means 5533 plus the Android user index. */
     var coreDnsInPort: Int
         get() = userPort(SettingsRegistry.CORE_DNS_IN_PORT)
@@ -421,8 +416,6 @@ object DataStore {
     /** core_box_clash_api is on: a positive port. */
     val clashApiEnabled: Boolean get() = coreBoxClashApi > 0
 
-    /** core_box_api_port is on: the sing-box API serves the dashboard on that loopback port. */
-    val apiDashboardEnabled: Boolean get() = coreBoxApiPort > 0
 
     // ------------------------------------------------------------------------------------------------ old cache, DO NOT ADD
 

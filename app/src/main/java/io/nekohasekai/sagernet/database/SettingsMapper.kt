@@ -129,7 +129,6 @@ object SettingsMapper {
             enableTunRouting = DataStore.enableTunRouting,
             killSwitch = DataStore.killSwitch,
             trafficStats = DataStore.enableStats,
-            apiPort = DataStore.coreBoxApiPort,
             apiSecret = DataStore.coreBoxApiSecret,
             clashApiEnabled = clashApi > 0,
             clashApiListen = DataStore.coreBoxClashListenAddr,

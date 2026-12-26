@@ -13,7 +13,6 @@
     android:clickable="true"
     android:focusable="true"
     android:visibility="gone"
-    app:cardCornerRadius="@dimen/profile_card_corner_radius"
     tools:visibility="visible">
 
     <LinearLayout
@@ -94,19 +93,6 @@
                     app:srcCompat="@drawable/ic_baseline_info_24"
                     app:tint="?android:attr/textColorSecondary" />
 
-                <!-- A new announcement since the details were last opened. -->
-                <View
-                    android:id="@+id/sub_card_details_dot"
-                    android:layout_width="7dp"
-                    android:layout_height="7dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/sub_card_dot"
-                    android:importantForAccessibility="no"
-                    android:visibility="gone"
-                    tools:visibility="visible" />
-
             </FrameLayout>
 
         </LinearLayout>
@@ -117,8 +103,6 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:layout_marginBottom="6dp"
-            android:ellipsize="end"
-            android:maxLines="3"
             android:textAppearance="?android:attr/textAppearanceSmall"
             android:textColor="?android:attr/textColorSecondary"
             android:visibility="gone"

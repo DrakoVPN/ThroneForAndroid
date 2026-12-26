@@ -19,7 +19,7 @@ internal object SubscriptionNameFilter {
     private const val FLAGS = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE
 
     /** FilterProtocols(), in the desktop's order; `type_exclude` stores their ids. */
-    val PROTOCOLS: List<Protocol> = Protocols.ALL.filter { it.filterRank > 0 }.sortedBy { it.filterRank }
+    val PROTOCOLS: List<Protocol> = Protocols.ALL.filter { it.filterRank > 0 && it.create != null }.sortedBy { it.filterRank }
 
     /** Why [pattern] does not compile; null when it is blank or valid. */
     fun error(pattern: String): String? {

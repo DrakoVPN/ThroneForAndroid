@@ -88,8 +88,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="8dp"
                                     android:layout_marginTop="4dp"
-                                    android:text="@string/scan_resolver_manage"
-                                    app:cornerRadius="24dp" />
+                                    android:text="@string/scan_resolver_manage" />
 
                             </LinearLayout>
 
@@ -359,8 +358,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/scan_resolver_start"
-                    android:textColor="?whiteOrTextPrimary"
-                    app:cornerRadius="24dp" />
+                    android:textColor="?whiteOrTextPrimary" />
 
                 <Button
                     android:id="@+id/pause_button"
@@ -368,8 +366,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="@string/scan_resolver_pause"
-                    app:cornerRadius="24dp" />
+                    android:text="@string/scan_resolver_pause" />
 
             </LinearLayout>
 

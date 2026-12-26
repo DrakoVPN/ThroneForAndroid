@@ -292,7 +292,6 @@ class CoreSettingsFragment : SettingsScreenFragment(R.xml.settings_core) {
         }
 
         bindClashApi()
-        bindApiDashboard()
         bindNtp()
     }
 
@@ -323,28 +322,6 @@ class CoreSettingsFragment : SettingsScreenFragment(R.xml.settings_core) {
         gateText(listen.key, Validation.Rules.host(Empty.Allowed))
         listen.summaryProvider = DefaultSummaryProvider(SettingsRegistry.LOOPBACK_ADDRESS)
         checkText(secret.key)
-    }
-
-    /**
-     * core_box_api_port also shows the dashboard in the drawer. The secret is never stored empty (sing-box reads that as
-     * no authentication): clearing it makes a new random one.
-     */
-    private fun bindApiDashboard() {
-        val secret = pref<EditTextPreference>(SettingsRegistry.CORE_BOX_API_SECRET.key)
-        val setting = SettingsRegistry.CORE_BOX_API_PORT
-        bindApiPort(
-            KEY_API_ENABLED, KEY_API_PORT, setting.key, DataStore::coreBoxApiPort, DataStore.userPortDefault(setting),
-            SettingsRegistry.Listener.BOX_API, listOf(secret),
-        ) { (activity as? MainActivity)?.refreshNavMenu(DataStore.apiDashboardEnabled) }
-        secret.text = DataStore.coreBoxApiSecret
-        passwordSummary(secret.key)
-        secret.setOnPreferenceChangeListener { _, newValue ->
-            val value = newValue?.toString()?.trim().orEmpty()
-            // Reading an empty secret back generates and saves a new one.
-            if (value.isEmpty()) DataStore.coreBoxApiSecret = ""
-            secret.text = value.ifEmpty { DataStore.coreBoxApiSecret }
-            false
-        }
     }
 
     private fun bindNtp() {
@@ -378,7 +355,5 @@ class CoreSettingsFragment : SettingsScreenFragment(R.xml.settings_core) {
     private companion object {
         const val KEY_CLASH_ENABLED = "coreClashApiEnabled"
         const val KEY_CLASH_PORT = "coreClashApiPort"
-        const val KEY_API_ENABLED = "coreApiDashboardEnabled"
-        const val KEY_API_PORT = "coreApiDashboardPort"
     }
 }

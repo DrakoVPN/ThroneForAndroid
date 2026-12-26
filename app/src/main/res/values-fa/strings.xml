@@ -1938,7 +1938,6 @@
     <string name="subinfo_quota">%1$s · %2$d%%</string>
     <string name="subinfo_no_app">هیچ برنامه‌ای نمی‌تواند %s را باز کند</string>
     <string name="subinfo_details">جزئیات اشتراک</string>
-    <string name="subinfo_details_new">جزئیات اشتراک، اطلاعیه جدید</string>
     <string name="subinfo_label_provider">ارائه‌دهنده</string>
     <string name="subinfo_label_traffic">ترافیک</string>
     <string name="subinfo_traffic_used">%1$s از %2$s مصرف شده (%3$d%%)</string>

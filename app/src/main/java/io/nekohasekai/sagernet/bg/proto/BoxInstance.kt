@@ -3,14 +3,12 @@ package io.nekohasekai.sagernet.bg.proto
 import io.nekohasekai.sagernet.bg.BundledRuleSets
 import io.nekohasekai.sagernet.bg.CoreRuntime
 import io.nekohasekai.sagernet.bg.RunningRouteRules
-import io.nekohasekai.sagernet.bg.SingBoxDashboard
 import io.nekohasekai.sagernet.bg.XrayGeoAssets
 import io.nekohasekai.sagernet.bg.test.TestEngine
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProxyEntity
 import io.nekohasekai.sagernet.database.RouteManager
 import io.nekohasekai.sagernet.ktx.Logs
-import io.nekohasekai.sagernet.ktx.isLoopbackPortFree
 import io.nekohasekai.sagernet.ktx.mkPort
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.outbound.config.AutoSelectorBuild
@@ -56,13 +54,6 @@ abstract class BoxInstance(
     protected open fun buildConfig() {
         // random_inbound_port: a fresh port per start, saved so the app's own requests reach it (mainwindow_setup.cpp:193-196).
         if (DataStore.randomInboundPort) DataStore.inboundSocksPort = mkPort()
-        // The dashboard is on by default, so another app holding its port must not fail the start: it moves, and the
-        // dashboard screen follows the saved port.
-        if (DataStore.apiDashboardEnabled && !isLoopbackPortFree(DataStore.coreBoxApiPort)) {
-            val port = mkPort()
-            Logs.w("sing-box API port ${DataStore.coreBoxApiPort} is in use, the dashboard moves to $port")
-            DataStore.coreBoxApiPort = port
-        }
         // A custom full config keeps its own rule-sets as written.
         if (isCustomFullConfig()) deferRuleSets = false
         val route = RouteManager.routeFor(profile.groupId)
@@ -80,8 +71,6 @@ abstract class BoxInstance(
         buildConfig()
         core = CoreConfig.from(config, listOf(CoreConfig.TAG_PROXY))
         ensureXrayAssets()
-        // Before the start: the core downloads the dashboard itself when it finds the dir empty.
-        if (DataStore.apiDashboardEnabled) withContext(Dispatchers.IO) { SingBoxDashboard.install() }
         if (deferRuleSets) {
             // The sets' initial_path; without the file the core falls back to fetching during the start.
             withContext(Dispatchers.IO) {

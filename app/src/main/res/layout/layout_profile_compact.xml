@@ -10,8 +10,7 @@
     android:layout_marginHorizontal="2dp"
     android:layout_marginVertical="1dp"
     android:clickable="true"
-    android:focusable="true"
-    app:cardCornerRadius="@dimen/profile_card_corner_radius">
+    android:focusable="true">
 
     <FrameLayout
         android:layout_width="match_parent"

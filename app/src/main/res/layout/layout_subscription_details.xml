@@ -45,7 +45,6 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/subinfo_website"
-                app:cornerRadius="24dp"
                 app:icon="@drawable/baseline_public_24"
                 app:iconTint="@color/dialog_button_text" />
 
@@ -61,7 +60,6 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/subinfo_support"
-                app:cornerRadius="24dp"
                 app:icon="@drawable/ic_baseline_chat_bubble_outline_24"
                 app:iconTint="@color/dialog_button_text" />
 

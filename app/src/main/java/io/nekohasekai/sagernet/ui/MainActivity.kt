@@ -208,8 +208,6 @@ class MainActivity : ThemedActivity(),
         if (savedInstanceState == null) intent?.let(::handleImportIntent)
         SubscriptionReportDialog.observe(this)
 
-        refreshNavMenu(DataStore.apiDashboardEnabled)
-
         if (savedInstanceState == null) {
             firstStart.start()
             if (intent?.getBooleanExtra(PlatformNotifications.EXTRA_WIFI_PERMISSION, false) == true) wifiFlow.run()
@@ -238,8 +236,6 @@ class MainActivity : ThemedActivity(),
         if (DataStore.hideFromRecentApps) {
             applyHideFromRecentApps(DataStore.hideFromRecentApps)
         }
-        // Core settings may have been changed over this screen (SettingsScreenActivity).
-        refreshNavMenu(DataStore.apiDashboardEnabled)
         // Recreated behind an open sign-in, this screen is paused again before the posted call.
         binding.root.post(::cbVpnAuthUpdate)
     }
@@ -260,12 +256,6 @@ class MainActivity : ThemedActivity(),
 
     fun applyHideFromRecentApps(hide: Boolean) = applyHideFromRecentApps(this, hide)
 
-    /** The dashboard item follows the sing-box API (core_box_api_port), which serves the dashboard. */
-    fun refreshNavMenu(dashboard: Boolean) {
-        if (::navigation.isInitialized) {
-            navigation.menu.findItem(R.id.nav_traffic)?.isVisible = dashboard
-        }
-    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -453,7 +443,6 @@ class MainActivity : ThemedActivity(),
             R.id.nav_group -> displayFragment(GroupFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
-            R.id.nav_traffic -> displayFragment(DashboardFragment())
             R.id.nav_backup -> displayFragment(BackupHostFragment())
             R.id.nav_logcat -> displayFragment(LogcatFragment())
             R.id.nav_live_graphs -> displayFragment(LiveGraphsFragment())
@@ -481,7 +470,6 @@ class MainActivity : ThemedActivity(),
         refreshConfigurationProfileState()
         when (val fragment = currentMainFragment ?: supportFragmentManager.findFragmentById(R.id.fragment_holder)) {
             is RouteFragment -> fragment.onServiceStateChanged()
-            is DashboardFragment -> fragment.onServiceStateChanged()
         }
 
         // A pause repeats Stopped, which the button already shows.

@@ -15,7 +15,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
@@ -35,18 +34,14 @@ import java.util.Locale
 /**
  * SubscriptionInfoCard (SubscriptionInfoCard.cpp) for the current group: the quota and its bar, the time left and the
  * info button, the same on every card; the tab already names the group, so the name shows only when there is neither a
- * quota nor an expiry. A tap on the card opens a sheet with everything the provider sent (its title, the announcement,
- * the portal and support links) and the update schedule. It is wanted for a subscription whose last fetch said
- * something, unless hidden in the group settings. Long announcements open in full in the details sheet.
+ * quota nor an expiry. The announcement shows in full on the card. A tap on the card opens a sheet with the rest of
+ * what the provider sent (its title, the portal and support links) and the update schedule. It is wanted for a
+ * subscription whose last fetch said something, unless hidden in the group settings.
  */
 internal class SubscriptionInfoCard(val view: View) {
 
     companion object {
         private val QUOTA_UNITS = arrayOf("B", "KB", "MB", "GB", "TB", "PB", "EB")
-
-        /** UI-only state, kept out of the group and its backups: the hash of the last announcement opened per group. */
-        private const val PREFS = "subscription_card"
-        private const val KEY_ANNOUNCE_SEEN = "announce_seen_"
 
         private fun roundQuota(value: Double): String {
             val decimals = when {
@@ -152,17 +147,12 @@ internal class SubscriptionInfoCard(val view: View) {
     private val expiryIcon: ImageView = view.findViewById(R.id.sub_card_expiry_icon)
     private val expiryLabel: TextView = view.findViewById(R.id.sub_card_expiry_text)
     private val details: View = view.findViewById(R.id.sub_card_details)
-    private val detailsIcon: ImageView = view.findViewById(R.id.sub_card_details_icon)
-    private val detailsDot: View = view.findViewById(R.id.sub_card_details_dot)
     private val announcementLabel: TextView = view.findViewById(R.id.sub_card_announcement)
     private val quotaBar: LinearProgressIndicator = view.findViewById(R.id.sub_card_quota_bar)
 
     private val secondary = context.getColorAttr(android.R.attr.textColorSecondary)
-    private val accent = context.getColorAttr(R.attr.accentOrTextSecondary)
     private val danger = context.getColorAttr(R.attr.colorError)
     private val ok = ContextCompat.getColor(context, R.color.material_green_500)
-
-    private val prefs by lazy { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
 
     private var group: ProxyGroup? = null
     private var portalUri: Uri? = null
@@ -239,25 +229,10 @@ internal class SubscriptionInfoCard(val view: View) {
         val announce = announcement(info)
         announcementLabel.text = announce
         announcementLabel.isVisible = announce.isNotEmpty()
-        showUnseen(announce.isNotEmpty() && !seen(group.id, announce))
 
         val provider = info.title.trim().let { it.isNotEmpty() && it != name }
         return info.hasQuota || info.expire > 0 || portalUri != null || supportUri != null ||
             announce.isNotEmpty() || provider
-    }
-
-    private fun seen(groupId: Long, announce: String): Boolean {
-        val key = KEY_ANNOUNCE_SEEN + groupId
-        return prefs.contains(key) && prefs.getInt(key, 0) == announce.hashCode()
-    }
-
-    /** The info button in the accent colour with a dot while an announcement waits to be read. */
-    private fun showUnseen(unseen: Boolean) {
-        detailsDot.isVisible = unseen
-        ImageViewCompat.setImageTintList(detailsIcon, ColorStateList.valueOf(if (unseen) accent else secondary))
-        val description = context.getString(if (unseen) R.string.subinfo_details_new else R.string.subinfo_details)
-        details.contentDescription = description
-        TooltipCompat.setTooltipText(details, description)
     }
 
     /** QDesktopServices::openUrl: the browser, or the app of a tg: link. */
@@ -274,11 +249,6 @@ internal class SubscriptionInfoCard(val view: View) {
         val info = group.subInfo
         val now = nowSeconds()
         val name = group.displayName()
-        val announce = announcement(info)
-        if (announce.isNotEmpty()) {
-            prefs.edit().putInt(KEY_ANNOUNCE_SEEN + group.id, announce.hashCode()).apply()
-            showUnseen(false)
-        }
 
         val inflater = LayoutInflater.from(context)
         val content = inflater.inflate(R.layout.layout_subscription_details, null)
@@ -325,15 +295,6 @@ internal class SubscriptionInfoCard(val view: View) {
                 context.getString(R.string.subinfo_auto_update_every, intervalText(auto.seconds), context.getString(source)),
             )
         }
-        if (announce.isNotEmpty()) {
-            row(R.string.subinfo_label_announcement, announce).apply {
-                // Each paragraph runs and aligns in its own script's direction, whatever the app's language.
-                textDirection = View.TEXT_DIRECTION_ANY_RTL
-                textAlignment = View.TEXT_ALIGNMENT_TEXT_START
-                setTextIsSelectable(true)
-            }
-        }
-
         val website = portalUri
         val help = supportUri
         content.findViewById<View>(R.id.sub_details_website).apply {
