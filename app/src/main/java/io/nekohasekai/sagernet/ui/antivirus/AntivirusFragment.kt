@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.R
+import io.nekohasekai.sagernet.antivirus.AntivirusStore
 import io.nekohasekai.sagernet.databinding.ItemAntivirusAppBinding
 import io.nekohasekai.sagernet.databinding.ItemAntivirusCategoryBinding
 import io.nekohasekai.sagernet.databinding.LayoutAntivirusBinding
@@ -162,7 +163,6 @@ class AntivirusFragment : ToolbarFragment(R.layout.layout_antivirus), Toolbar.On
                 val loaded = withContext(Dispatchers.IO) { AntivirusStore.load(appContext) }
                 if (!isAdded) return@launch
                 catalog = loaded
-                AntivirusStore.syncExclusions(loaded)
                 loadInstalled()
             } catch (e: Exception) {
                 Logs.w(e)
@@ -231,7 +231,6 @@ class AntivirusFragment : ToolbarFragment(R.layout.layout_antivirus), Toolbar.On
                 val updated = withContext(Dispatchers.IO) { AntivirusStore.refresh(appContext) }
                 if (!isAdded) return@launch
                 catalog = updated
-                AntivirusStore.syncExclusions(updated)
                 loadInstalled()
                 snackbar(getString(R.string.antivirus_refresh_success, updated.entries.size)).show()
             } catch (e: Exception) {

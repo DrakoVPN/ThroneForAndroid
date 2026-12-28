@@ -4,6 +4,7 @@ import android.os.Build
 import android.provider.Settings
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.SagerNet
+import io.nekohasekai.sagernet.antivirus.AntivirusStore
 import io.nekohasekai.sagernet.bg.ProfileValidator
 import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.outbound.BuildContext
@@ -66,6 +67,7 @@ object SettingsMapper {
         val rootMode = DataStore.rootMode
         val clashApi = DataStore.coreBoxClashApi
         val routeDns = dns ?: RouteDnsSettings.global()
+        val perApp = AntivirusStore.effectivePerApp(app)
         return GeneratorSettings(
             logLevel = DataStore.logLevel,
             ntpEnabled = DataStore.enableNtp,
@@ -95,9 +97,9 @@ object SettingsMapper {
             ipv6Enabled = DataStore.vpnIpv6,
             bypassLan = !DataStore.disablePrivateRangeBypass,
             privateRanges = DataStore.vpnPrivateRanges,
-            perAppEnabled = DataStore.proxyApps,
-            perAppBypass = DataStore.bypass,
-            perAppPackages = GeneratorSettings.splitLines(DataStore.individual),
+            perAppEnabled = perApp.enabled,
+            perAppBypass = perApp.bypass,
+            perAppPackages = perApp.packages,
             blockExcludedApps = DataStore.blockExcludedApps,
             excludedAppsUnidentified = excludedAppsUnidentified,
             strictPrivateDns = strictPrivateDns(),

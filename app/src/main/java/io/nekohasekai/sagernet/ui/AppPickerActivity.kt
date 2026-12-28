@@ -79,7 +79,9 @@ abstract class AppPickerActivity(
         }
 
         fun bindSwitch() {
-            item.itemcheck.isChecked = row.packageName in selected
+            val locked = lockedState(row)
+            item.itemcheck.isEnabled = locked == null
+            item.itemcheck.isChecked = locked ?: (row.packageName in selected)
         }
     }
 
@@ -112,6 +114,12 @@ abstract class AppPickerActivity(
     protected abstract fun initialSelection(savedInstanceState: Bundle?): List<String>
 
     protected abstract fun onSelectionChanged()
+
+    /** The forced switch state of [row], or null when the user can switch it. */
+    protected open fun lockedState(row: Row): Boolean? = null
+
+    /** Runs on the IO dispatcher before the app rows are read. */
+    protected open fun beforeLoadRows() {}
 
     /** The rows a tap on [row] switches. */
     protected open fun switchedWith(row: Row) = listOf(row)
@@ -155,8 +163,12 @@ abstract class AppPickerActivity(
         loader = lifecycleScope.launch {
             binding.loading.crossFadeFrom(binding.list)
             val names = selected.toList()
-            rows = withContext(Dispatchers.IO) { readRows(names) }
-            rows.filter { it.packageName in selected }.flatMap(::switchedWith).mapTo(selected) { it.packageName }
+            rows = withContext(Dispatchers.IO) {
+                beforeLoadRows()
+                readRows(names)
+            }
+            rows.filter { it.packageName in selected }.flatMap(::switchedWith)
+                .filter { lockedState(it) == null }.mapTo(selected) { it.packageName }
             sort()
             // The row for unknown apps alone is no app list: the permission hint still shows.
             if (rows.all { it.unknown }) {
@@ -195,23 +207,26 @@ abstract class AppPickerActivity(
         }
     }
 
+    private fun isChecked(row: Row): Boolean = lockedState(row) ?: (row.packageName in selected)
+
     /** The selected rows go first; a tap leaves its row where it is. */
     protected fun sort() {
-        rows = rows.sortedWith(compareBy({ !it.unknown }, { it.packageName !in selected }, { it.label }))
+        rows = rows.sortedWith(compareBy({ !it.unknown }, { !isChecked(it) }, { it.label }))
         filter()
     }
 
     private fun filter() {
         val text = binding.search.text?.toString().orEmpty()
         shown = rows.filter {
-            (binding.showSystemApps.isChecked || !it.system || it.packageName in selected) &&
+            (binding.showSystemApps.isChecked || !it.system || isChecked(it)) &&
                 (it.label.contains(text, true) || it.packageName.contains(text, true) || it.uid?.toString()?.contains(text) == true)
         }
         adapter.notifyDataSetChanged()
     }
 
     private fun toggle(row: Row) {
-        val names = switchedWith(row).map { it.packageName }
+        if (lockedState(row) != null) return
+        val names = switchedWith(row).filter { lockedState(it) == null }.map { it.packageName }
         if (row.packageName in selected) selected.removeAll(names.toSet()) else selected.addAll(names)
         onSelectionChanged()
         adapter.notifyItemRangeChanged(0, shown.size, Unit)
@@ -225,7 +240,8 @@ abstract class AppPickerActivity(
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_invert_selections -> whenLoaded {
-                val (on, off) = rows.filter { !it.byName }.map { it.packageName }.partition { it in selected }
+                val (on, off) = rows.filter { !it.byName && lockedState(it) == null }
+                    .map { it.packageName }.partition { it in selected }
                 selected.removeAll(on.toSet())
                 selected.addAll(off)
                 onSelectionChanged()

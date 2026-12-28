@@ -5,10 +5,10 @@ import android.os.Build
 import android.os.ParcelFileDescriptor
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.SagerNet
+import io.nekohasekai.sagernet.antivirus.AntivirusStore
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.outbound.config.Cidrs
-import io.nekohasekai.sagernet.outbound.config.GeneratorSettings
 import java.net.InetAddress
 import android.net.VpnService as BaseVpnService
 
@@ -39,9 +39,10 @@ object KillSwitch {
      */
     fun scope(): List<Any?>? {
         if (!enabled) return null
+        val perApp = AntivirusStore.effectivePerApp(app)
         return listOf(
             DataStore.meteredNetwork, DataStore.allowBypass, DataStore.disablePrivateRangeBypass, DataStore.vpnPrivateRanges,
-            DataStore.bypass, listedApps().map { it to uidOf(it) },
+            perApp.enabled, perApp.bypass, perApp.packages.map { it to uidOf(it) },
         )
     }
 
@@ -50,9 +51,6 @@ object KillSwitch {
     } catch (_: PackageManager.NameNotFoundException) {
         null
     }
-
-    private fun listedApps(): List<String> =
-        if (DataStore.proxyApps) GeneratorSettings.splitLines(DataStore.individual) else emptyList()
 
     /**
      * Every route into the tunnel and DNS to an address inside it. With the private range bypass on, as the guard's
@@ -85,9 +83,10 @@ object KillSwitch {
     /** The apps the core's tunnel would leave out stay out of this one too, and Throne always does. */
     private fun selectApps(service: VpnService, builder: BaseVpnService.Builder) {
         val own = service.packageName
-        val packages = listedApps().filter { it != own }
-        if (!DataStore.bypass && builder.carryOnly(packages)) return
-        builder.leaveOut(listOf(own) + if (DataStore.bypass) packages else emptyList())
+        val perApp = AntivirusStore.effectivePerApp(app)
+        val packages = perApp.packages.filter { it != own }
+        if (!perApp.bypass && builder.carryOnly(packages)) return
+        builder.leaveOut(listOf(own) + if (perApp.bypass) packages else emptyList())
     }
 }
 

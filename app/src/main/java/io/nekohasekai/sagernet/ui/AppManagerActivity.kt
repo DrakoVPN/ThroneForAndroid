@@ -7,8 +7,10 @@ import android.view.View
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.R
+import io.nekohasekai.sagernet.antivirus.AntivirusStore
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.SettingsRegistry
+import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.ktx.confirmAction
 import io.nekohasekai.sagernet.ktx.needReload
@@ -30,6 +32,21 @@ class AppManagerActivity :
 
     private var updatingBlockExcluded = false
 
+    private var bannedPackages: Set<String> = emptySet()
+    private var lockedChecked = false
+
+    override fun beforeLoadRows() {
+        bannedPackages = try {
+            AntivirusStore.load(applicationContext).packages
+        } catch (e: Exception) {
+            Logs.w(e)
+            emptySet()
+        }
+    }
+
+    override fun lockedState(row: Row): Boolean? =
+        if (row.packageName in bannedPackages) lockedChecked else null
+
     override fun initialSelection(savedInstanceState: Bundle?) = DataStore.individual.lines()
 
     override fun onSelectionChanged() {
@@ -48,6 +65,7 @@ class AppManagerActivity :
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        lockedChecked = DataStore.proxyApps && DataStore.bypass
         super.onCreate(savedInstanceState)
         offered = savedInstanceState?.getInt(STATE_OFFERED) ?: state()
         binding.showSystemApps.isChecked = true
@@ -67,7 +85,9 @@ class AppManagerActivity :
                 R.id.appProxyModeOn -> setMode(bypass = false)
                 R.id.appProxyModeBypass -> setMode(bypass = true)
             }
+            lockedChecked = DataStore.proxyApps && DataStore.bypass
             showGuards()
+            sort()
         }
         binding.blockExcludedApps.isChecked = DataStore.blockExcludedApps
         binding.blockExcludedApps.setOnCheckedChangeListener { _, isChecked ->
@@ -88,7 +108,9 @@ class AppManagerActivity :
 
     override fun onResume() {
         super.onResume()
+        lockedChecked = DataStore.proxyApps && DataStore.bypass
         showGuards()
+        sort()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -171,10 +193,11 @@ class AppManagerActivity :
                     .filter { it.isNotEmpty() }
                     .toSet()
                 val bypass = DataStore.bypass
-                val listed = rows.filter { !it.byName }
+                val listed = rows.filter { !it.byName && lockedState(it) == null }
                 val wanted = listed.filter { (it.packageName in proxied || it.uid == Process.SYSTEM_UID) != bypass }
                 selected.removeAll(listed.map { it.packageName }.toSet())
-                wanted.flatMap(::switchedWith).mapTo(selected) { it.packageName }
+                wanted.flatMap(::switchedWith).filter { lockedState(it) == null }
+                    .mapTo(selected) { it.packageName }
                 onSelectionChanged()
                 sort()
             }

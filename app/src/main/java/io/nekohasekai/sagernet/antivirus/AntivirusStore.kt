@@ -1,10 +1,11 @@
-package io.nekohasekai.sagernet.ui.antivirus
+package io.nekohasekai.sagernet.antivirus
 
 import android.content.Context
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.DataStore
+import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.fetchText
-import io.nekohasekai.sagernet.ktx.needReload
+import io.nekohasekai.sagernet.outbound.config.GeneratorSettings
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
@@ -35,6 +36,12 @@ object AntivirusStore {
     ) {
         val packages: Set<String> get() = entries.mapTo(LinkedHashSet()) { it.packageName }
     }
+
+    data class PerApp(
+        val enabled: Boolean,
+        val bypass: Boolean,
+        val packages: List<String>,
+    )
 
     private fun cacheFile(context: Context) = File(context.filesDir, CACHE_NAME)
 
@@ -102,33 +109,38 @@ object AntivirusStore {
     }
 
     /**
-     * The list's packages are always excluded from the VPN. With Apps VPN mode off, it is turned on in exclusion
-     * mode; in include mode they are simply kept out of the selected list.
+     * The per-app settings the VPN applies, without changing DataStore. The installed packages of the list are
+     * excluded from the VPN: with Apps VPN mode off it is turned on in exclusion mode, and in include mode they are
+     * kept out of the selected packages.
      */
-    fun syncExclusions(catalog: Catalog): Boolean {
-        val banned = catalog.packages
-        if (banned.isEmpty()) return false
-        val stored = DataStore.individual.lines().map { it.trim() }.filter { it.isNotEmpty() }.distinct()
-        val wasProxyApps = DataStore.proxyApps
-        val wasBypass = DataStore.bypass
-        var proxyApps = wasProxyApps
-        var bypass = wasBypass
-        val list: List<String>
-        if (!proxyApps) {
-            proxyApps = true
-            bypass = true
-            list = (stored + banned).distinct()
-        } else if (bypass) {
-            list = (stored + banned).distinct()
+    fun effectivePerApp(context: Context): PerApp {
+        val stored = GeneratorSettings.splitLines(DataStore.individual)
+        val base = if (DataStore.proxyApps) {
+            PerApp(true, DataStore.bypass, stored)
         } else {
-            list = stored.filter { it !in banned }
+            PerApp(false, DataStore.bypass, emptyList())
         }
-        val listChanged = list != stored
-        if (proxyApps != wasProxyApps) DataStore.proxyApps = proxyApps
-        if (bypass != wasBypass) DataStore.bypass = bypass
-        if (listChanged) DataStore.individual = list.joinToString("\n")
-        val changed = proxyApps != wasProxyApps || bypass != wasBypass || listChanged
-        if (changed) needReload()
-        return changed
+        val banned = try {
+            load(context).packages
+        } catch (e: Exception) {
+            Logs.w(e)
+            return base
+        }
+        if (banned.isEmpty()) return base
+        if (DataStore.proxyApps && !DataStore.bypass) {
+            return PerApp(true, false, stored.filter { it !in banned })
+        }
+        val installed = try {
+            context.packageManager.getInstalledApplications(0).mapTo(HashSet()) { it.packageName }
+        } catch (e: Exception) {
+            Logs.w(e)
+            return base
+        }
+        val installedBanned = banned.filter { it in installed }
+        if (!DataStore.proxyApps) {
+            if (installedBanned.isEmpty()) return PerApp(false, DataStore.bypass, emptyList())
+            return PerApp(true, true, (stored + installedBanned).distinct())
+        }
+        return PerApp(true, true, (stored + installedBanned).distinct())
     }
 }
