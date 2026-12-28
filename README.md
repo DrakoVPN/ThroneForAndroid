@@ -4,7 +4,7 @@
 
 # Arrow for Android
 
-**Android-клиент прокси на основе [sing-box](https://github.com/SagerNet/sing-box) (а также форк [Throne](https://github.com/throneproj/ThroneForAndroid)**
+**Android-клиент прокси на основе [sing-box](https://github.com/SagerNet/sing-box) (а также форк [Throne](https://github.com/throneproj/ThroneForAndroid))**
 
 [![Release](https://img.shields.io/github/v/release/DrakoVPN/ThroneForAndroid?style=flat-square&label=release&color=2F80ED)](https://github.com/DrakoVPN/ThroneForAndroid/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/DrakoVPN/ThroneForAndroid/total?style=flat-square&logo=github&label=downloads)](https://github.com/DrakoVPN/ThroneForAndroid/releases)
