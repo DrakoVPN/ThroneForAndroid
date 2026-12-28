@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/images/logo.png" width="128" alt="Логотип Throne">
+<img src=".github/images/logo.svg" width="128" alt="Логотип Arrow">
 
 # Throne for Android
 
