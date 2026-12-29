@@ -110,6 +110,7 @@ class SagerNet : Application(),
             RouteManager.ensureDefault()
             // Before MainActivity binds the mode's service: a disabled VpnService outlives a restore or a data clear.
             RootExtras.syncVpnServiceComponent(this)
+            AppIconManager.sync(this)
             Theme.apply(this)
             Theme.applyNightTheme()
             // Theme resolves "follow battery saver" itself, so the saver's changes are followed here.

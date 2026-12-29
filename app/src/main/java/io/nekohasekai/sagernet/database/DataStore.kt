@@ -65,6 +65,7 @@ object DataStore {
     var nightTheme by SettingsRegistry.NIGHT_THEME
     var amoledTheme by SettingsRegistry.AMOLED_THEME
     var appLanguage by SettingsRegistry.APP_LANGUAGE
+    var appIcon by SettingsRegistry.APP_ICON
     var serviceMode by SettingsRegistry.SERVICE_MODE
     val rootMode: Boolean get() = serviceMode == Key.MODE_ROOT
 

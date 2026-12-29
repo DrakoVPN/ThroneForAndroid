@@ -30,6 +30,10 @@
             app:key="appLanguage"
             app:title="@string/language"
             app:useSimpleSummaryProvider="true" />
+        <io.nekohasekai.sagernet.ui.settings.AppIconPreference
+            app:icon="@drawable/ic_baseline_texture_24"
+            app:key="appIcon"
+            app:title="@string/app_icon" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/cag_profile_list">

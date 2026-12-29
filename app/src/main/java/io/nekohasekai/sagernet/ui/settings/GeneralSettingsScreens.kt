@@ -38,6 +38,7 @@ import io.nekohasekai.sagernet.ui.MainActivity
 import io.nekohasekai.sagernet.update.UpdateScheduler
 import io.nekohasekai.sagernet.utils.AlwaysOnVpn
 import io.nekohasekai.sagernet.utils.AppLocale
+import io.nekohasekai.sagernet.utils.AppIconManager
 import io.nekohasekai.sagernet.utils.BatteryOptimizations
 import io.nekohasekai.sagernet.utils.OemBackground
 import io.nekohasekai.sagernet.utils.Theme
@@ -273,6 +274,10 @@ class AppearanceSettingsFragment : SettingsScreenFragment(R.xml.settings_appeara
         }
         pref<SimpleMenuPreference>(SettingsRegistry.APP_LANGUAGE.key).setOnPreferenceChangeListener { _, newValue ->
             AppLocale.apply(newValue as String)
+            true
+        }
+        pref<AppIconPreference>(SettingsRegistry.APP_ICON.key).setOnPreferenceChangeListener { _, newValue ->
+            AppIconManager.apply(requireContext(), newValue as String)
             true
         }
         DataStore.configurationStore.registerChangeListener(notificationListener)

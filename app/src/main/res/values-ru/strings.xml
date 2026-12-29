@@ -27,6 +27,13 @@
 <string name="compact_group_cards">Компактные карточки групп</string>
 <string name="compact_group_cards_sum">Показывать шкалу использования и оставшееся время вместо ссылки и подробностей подписки</string>
 <string name="app_desc">Универсальный набор инструментов прокси для Android, написанный на Kotlin.</string>
+<string name="app_icon">Иконка приложения</string>
+<string name="app_icon_graphite">Графит</string>
+<string name="app_icon_green">Зелёная</string>
+<string name="app_icon_navy">Тёмно-синяя</string>
+<string name="app_icon_red">Красная</string>
+<string name="app_icon_teal">Бирюзовая</string>
+<string name="app_icon_violet">Фиолетовая</string>
 <string name="app_tls_version">Минимальная версия TLS протокола</string>
 <string name="app_version">Версия</string>
 <string name="http_proxy_bypass">Список обхода HTTP-прокси</string>
