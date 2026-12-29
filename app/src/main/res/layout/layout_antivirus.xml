@@ -79,7 +79,7 @@
                     android:alpha="0.5"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_baseline_security_24"
-                    android:tint="?attr/colorPrimary" />
+                    android:tint="?attr/primaryOrTextPrimary" />
 
                 <TextView
                     android:id="@+id/antivirus_empty_text"

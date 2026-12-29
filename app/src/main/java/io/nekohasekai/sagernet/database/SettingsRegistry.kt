@@ -521,7 +521,7 @@ object SettingsRegistry {
     @JvmField val SHOW_DIRECT_SPEED = bool("showDirectSpeed", true, Phone)
     @JvmField val SHOW_GROUP_IN_NOTIFICATION = bool("showGroupInNotification", false, Phone)
     /** ServiceNotification's ACTION_ values. */
-    @JvmField val NOTIFICATION_ACTIONS = stringList("notificationActions", listOf("stop", "next", "switch"), Phone)
+    @JvmField val NOTIFICATION_ACTIONS = stringList("notificationActions", listOf("stop", "switch"), Phone)
     @JvmField val HIDE_FROM_RECENT_APPS = bool("hideFromRecentApps", false, Phone)
     @JvmField val LOG_BUF_SIZE = int("logBufSize", 0, Phone)
     @JvmField val LOG_FONT_SIZE = int("logFontSize", 0, Phone)
