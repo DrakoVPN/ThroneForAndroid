@@ -56,6 +56,8 @@ DEFAULT_DEVELOPERS = [
     {"developer": "ВкусВилл", "rustore_id": "55a9d1b1", "category": "green"},
     {"developer": "ЛЭТУАЛЬ", "rustore_id": "6a0a0c47", "category": "green"},
     {"developer": "X5 (Пятёрочка, Чижик и др.)", "rustore_id": "9607cd14", "category": "green"},
+    {"developer": "Минцифры", "rustore_id": "b46d9f81", "category": "red"},
+    {"developer": "ДНС", "rustore_id": "5e533ced", "category": "green"},
 ]
 
 

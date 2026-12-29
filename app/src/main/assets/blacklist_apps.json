@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "developers": [
     {
       "developer": "МАХ",
@@ -971,6 +971,77 @@
       ]
     },
     {
+      "developer": "Минцифры",
+      "rustore_id": "b46d9f81",
+      "category": "red",
+      "apps": [
+        {
+          "package": "ru.gosuslugi.migrant",
+          "name": "ruID"
+        },
+        {
+          "package": "ru.gosuslugi.goscan",
+          "name": "Госкан"
+        },
+        {
+          "package": "ru.gosuslugi.goskey",
+          "name": "Госключ"
+        },
+        {
+          "package": "ru.rostel",
+          "name": "Госуслуги"
+        },
+        {
+          "package": "ru.gosuslugi.auto",
+          "name": "Госуслуги Авто"
+        },
+        {
+          "package": "ru.gosuslugi.volunteer",
+          "name": "Госуслуги Волонтёр"
+        },
+        {
+          "package": "ru.fanid",
+          "name": "Госуслуги Карта болельщика"
+        },
+        {
+          "package": "ru.gosuslugi.culture",
+          "name": "Госуслуги Культура"
+        },
+        {
+          "package": "ru.gosuslugi.school",
+          "name": "Госуслуги Моя школа"
+        },
+        {
+          "package": "ru.gosuslugi.pos",
+          "name": "Госуслуги Решаем вместе"
+        },
+        {
+          "package": "ru.gosuslugi.teacher",
+          "name": "Госуслуги Учитель"
+        },
+        {
+          "package": "ru.imteleport.plp2",
+          "name": "Москва Путину"
+        },
+        {
+          "package": "team.rtds.checkcontrol",
+          "name": "МП. Инспектор"
+        },
+        {
+          "package": "com.pobeda.anniversary",
+          "name": "Победа80"
+        },
+        {
+          "package": "ru.gosuslugi.pos.executor",
+          "name": "ПОС Отвечаем"
+        },
+        {
+          "package": "ru.okbmei.gosservice",
+          "name": "Профразвитие госслужащих"
+        }
+      ]
+    },
+    {
       "developer": "Сбербанк",
       "rustore_id": "a65961e0",
       "category": "yellow",
@@ -1538,6 +1609,37 @@
         {
           "package": "club.chizhik",
           "name": "Чижик – доставка продуктов"
+        }
+      ]
+    },
+    {
+      "developer": "ДНС",
+      "rustore_id": "5e533ced",
+      "category": "green",
+      "apps": [
+        {
+          "package": "com.info.smartphone.a1cmobilecomponent",
+          "name": "DNS Драйвер"
+        },
+        {
+          "package": "com.dnsriteil.delivery",
+          "name": "DNS Курьер"
+        },
+        {
+          "package": "com.dnsriteil.dns_authenticator",
+          "name": "DNS Токен"
+        },
+        {
+          "package": "ru.dns.shop.android",
+          "name": "DNS-SHOP"
+        },
+        {
+          "package": "com.dexp01.reoka01.com",
+          "name": "Houself"
+        },
+        {
+          "package": "com.dnsriteil.mobilewebsales",
+          "name": "Мобильная веб-база"
         }
       ]
     }
