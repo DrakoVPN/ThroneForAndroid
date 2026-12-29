@@ -130,7 +130,7 @@ object CoreForeground {
     private fun content(): Notification {
         val reason = displayed()
         return contents[reason] ?: NotificationCompat.Builder(app, CHANNEL)
-            .setSmallIcon(R.drawable.ic_throne_tile)
+            .setSmallIcon(R.drawable.ic_arrow_tile)
             .setContentTitle(app.getString(R.string.app_name))
             .setContentText(
                 app.getString(

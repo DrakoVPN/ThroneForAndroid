@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system tints tile icons, so the three arrows are told apart by gaps, not colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M19.89,3.8 20.2,3.8 20.2,4.11 16.49,17.61 14.01,9.99 6.49,7.41Z M8.76,9.06 13.5,10.6 14.94,15.04 13.5,20.6 10.82,13.08 3.4,10.71Z M5.35,12.25 6.08,12.25 10.41,13.8 11.75,18.65 10.3,23.8 7.73,16.17 0.2,13.8Z" />
+</vector>
